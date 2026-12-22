@@ -12,19 +12,19 @@
  "theme_color": "#1a0833",
  "icons": [
   {
-   "src": "heart-192.png",
+   "src": "couple-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "heart-512.png",
+   "src": "couple-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "heart-maskable.png",
+   "src": "couple-maskable.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
