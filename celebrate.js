@@ -102,7 +102,7 @@ const bc=document.createElement('style');bc.textContent=`
 let bstop=null;
 window.burst=o=>{bstop?.();const n=Math.abs(o.n|0),tie=o.av.length>1,L=tie?B2:B1,k=n%L.length,b=L[k],C=PAL[n%7],el=document.createElement('div');el.id='bst';el.className=tie?'tie':'';el.dataset.scene=k;el.setAttribute('aria-hidden','true');
  el.innerHTML=`<canvas></canvas>${o.av.map((a,i)=>`<img class="${tie?'p'+i+' ':''}${b.m}" src="${o.pics[a===1?1:0]}" alt="">`).join('')}<b></b>`;
- const h=el.querySelector('b');h.append(!tie&&o.av[0]===1&&b.f||b.w);if(!tie){const i=document.createElement('i');i.textContent=' '+o.name+'!';h.append(i)}document.body.append(el);
+ const h=el.querySelector('b');h.append(o.w||!tie&&o.av[0]===1&&b.f||b.w);if(!tie){const i=document.createElement('i');i.textContent=' '+o.name+'!';h.append(i)}document.body.append(el);
  const cv=el.querySelector('canvas'),c=cv.getContext('2d'),r=Math.min(devicePixelRatio||1,2),W=el.clientWidth,H=el.clientHeight;cv.width=W*r;cv.height=H*r;c.scale(r,r);
  const P=[],t0=performance.now();let pt=t0,raf,hit=0;
  const f=now=>{const t=(now-t0)/1000,dt=Math.min(.04,Math.max(0,(now-pt)/1000));pt=now;c.clearRect(0,0,W,H);if(!hit&&t>b.at){hit=1;b.go(P,W,H,C)}if(tie&&t>b.at&&t<2.5)bolt(c,W/2,H*.05,H*.95,t);step(c,P,dt,H);raf=requestAnimationFrame(f)};
