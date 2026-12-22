@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>بارتي وليد ومريومة</title>
+<meta name="robots" content="noindex"><link rel="icon" href="maryouma-face.webp"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--water:#1a0833;--on:#fff;--card:#34145f;--ink:#fff;--soft:#54298c;--hot:#ffe14a;--hoton:#22093f;--ok:#3df0c0;--line:#8a5cc9}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--water);color:var(--on);font:16px/1.6 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Lalezar,"Readex Pro",Tahoma,sans-serif;font-weight:400;line-height:1.15;margin:0}
+p{margin:0}svg{display:block}
+header{position:absolute;inset:0 0 auto;z-index:2;padding:12px 16px;display:flex;gap:10px;align-items:center;color:#fff}
+header>span{flex:1}header claude-share{flex:none}
+#scene{background:#0b0217;overflow:hidden}
+#scene svg{width:100%;overflow:visible;height:clamp(208px,65vw,380px)}
+#scene.small svg{height:148px}
+main{max-width:760px;margin:auto;padding:20px 16px 48px;display:grid;gap:16px}
+.home h1{font-size:46px}.time{display:flex;align-items:center;gap:12px;font:400 34px/1 Lalezar,Tahoma,sans-serif;color:var(--hot)}.time span{width:1.4em;text-align:center}.time div{flex:1;height:14px;border-radius:7px;background:#1a0833;overflow:hidden}.time i{display:block;height:100%;width:100%;background:#2fe3ff}
+.quiz button{min-height:60px;font-size:18px;color:#14052a}.quiz button:nth-child(1){background:#2fe3ff}.quiz button:nth-child(2){background:#ff7ac8}.quiz button:nth-child(3){background:#ffe14a}.quiz button:nth-child(4){background:#ff9d5c}.quiz button.right{background:#3df0c0}.quiz.done button:not(.right){opacity:.4}.quiz button:disabled{opacity:.6}.quiz.done .right{opacity:1!important}.quiz button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 4px #fff}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cats button:last-child{grid-column:1/-1}.cats button{min-height:64px;font:400 21px/1.2 Lalezar,Tahoma,sans-serif}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:20px;display:grid;gap:14px}
+.card h2{font-size:28px}.muted{opacity:.8;font-size:15px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border:0;border-radius:14px;padding:10px 18px;background:var(--soft);color:var(--ink);font-weight:600;touch-action:manipulation}
+.wa{display:grid;place-items:center;min-height:52px;border-radius:14px;background:var(--hot);color:var(--hoton);font-weight:600;text-decoration:none}button[data-a=copy]{overflow-wrap:anywhere}button.go{background:var(--hot);color:var(--hoton)}button.line{background:none;color:inherit;border:2px solid currentColor}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}main>button:focus-visible,.bar button:focus-visible{outline-color:#fff}
+input,textarea{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:transparent;font-size:16px}
+label{display:grid;gap:4px;font-size:15px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>button{flex:1 1 130px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.games button:disabled{opacity:.62}.games button{padding:14px;text-align:start;display:grid;gap:4px;align-content:start;border-radius:22px;color:#2c1230;font-weight:400;font-size:14px;line-height:1.5}
+.games svg{width:100%;height:84px}.games .big{font-size:23px}
+.games button:nth-child(1){grid-column:1/-1;background:#ffe14a;grid-template-columns:150px 1fr;column-gap:14px;align-content:center}.games button:nth-child(1) svg{grid-row:1/3;height:100px}.games button:nth-child(1) .big{font-size:32px;align-self:end}.games button:nth-child(2){background:#ff7ac8}.games button:nth-child(3){background:#2fe3ff}.games button:nth-child(4){background:#ff9d5c}.games button:nth-child(5){background:#b9a0ff}
+.avs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.avs button{padding:10px 8px;font-size:25px;border-radius:20px}.avs button:first-child{background:#2fe3ff;color:#14052a}.avs button:last-child{background:#ff7ac8;color:#14052a}.avs img{display:block;height:auto;width:100%;max-width:210px;margin:0 auto 8px}
+[aria-pressed=true]{box-shadow:0 0 0 3px var(--hot)}
+.bar{display:flex;align-items:center;gap:8px}.bar .who{display:flex;align-items:center;gap:8px;flex:1;overflow-wrap:anywhere;line-height:1.25}.bar .who:last-of-type{flex-direction:row-reverse}
+.bar svg{width:44px;height:44px;flex:none}.bar .big{font-size:28px}.off{opacity:.45}
+.opts{display:grid;gap:10px}.opts button{text-align:start}
+.opts .right{background:var(--ok);color:#052b20;opacity:1}.opts .wrong{text-decoration:line-through}
+.opts small{font-weight:400;float:inline-end}
+.steps{display:flex;gap:5px}.steps i{flex:1;height:7px;border-radius:4px;background:#ffffff40}.steps i.on{background:#fff}
+.xo,.mem{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,340px);margin:auto}
+.mem{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,400px)}
+.xo button,.mem button{aspect-ratio:1;padding:8px;opacity:1}.xo svg,.mem svg{width:100%;height:100%}
+.mem button{background:#7a35d6;aspect-ratio:3/4}.mem .up{background:#fff0e8}.mem .gone{background:#ffb3b5}
+.pad{min-height:240px;font:400 32px/1.3 Lalezar,Tahoma,sans-serif;user-select:none;-webkit-user-select:none}
+.pad.wait{background:#a81f3f;color:#fff}.pad.now{background:#12a67b;color:#04261b}
+.say{font-size:27px;line-height:1.45;overflow-wrap:anywhere}
+.num{font-size:64px;color:var(--hot)}
+ol{margin:0;padding-inline-start:22px}fieldset{border:0;border-top:2px solid var(--line);margin:0;padding:14px 0 0;display:grid;gap:10px}legend{font-weight:600;padding-inline-end:10px}
+.cat{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(4px) rotate(-1deg)}}.cat{transform-origin:200px 170px}
+@media(prefers-reduced-motion:reduce){.cat{animation:none}}
+@media(min-width:700px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body>
+
+<div id="scene"></div><main id="app"><h1>بارتي وليد ومريومة</h1><p>ثواني ونبدأ…</p></main>
+<script src="peerjs.min.js"></script><script src="link.js"></script>
+<script>{
+// ---------- المحتوى ----------
+const KNOW=`الأكلة اللي ماتتقاومش|محشي|كشري|مشويات|بيتزا
+مشروب الصبح|شاي|قهوة|نسكافيه|عصير
+الفسحة المثالية|البحر|كافيه هادي|سينما|تمشية بالليل
+أول حاجة بتتعمل بعد الصحيان|مسك الموبايل|الحمام على طول|النوم تاني|الفطار
+رد الفعل وقت الزعل|سكوت|كلام كتير|عياط|هزار عشان يعدّي
+أكتر حاجة بتفرّح|هدية مفاجئة|كلمة حلوة|حضن الأهل|أكلة حلوة
+الفصل المفضل|الشتا|الصيف|الربيع|الخريف
+نوع الأفلام|كوميدي|رعب|رومانسي|أكشن
+أكتر خوف|الحشرات|الضلمة|الأماكن العالية|الوحدة
+السفرية اللي في البال|إسطنبول|باريس|دهب|المالديف
+صرف ألف جنيه مفاجأة|لبس|أكل وخروجة|تحويش|هدية لحد
+أكتر عادة مستفزة|التأخير|النسيان|العند|الرد بعد ساعة
+الوقت المفضل من اليوم|الصبح بدري|العصر|المغرب|آخر الليل
+الحيوان المفضل|قطة|كلب|عصفور|ولا واحد
+الحلو المفضل|كنافة|أم علي|آيس كريم|شوكولاتة
+القوة الخارقة المطلوبة|الطيران|قراية الأفكار|الاختفاء|الرجوع بالزمن
+أكتر حاجة بتتنسي|المفاتيح|المواعيد|شحن الموبايل|الأسامي
+مكان القعدة في البيت|السرير|الكنبة|المطبخ|البلكونة
+المزيكا المفضلة|عمرو دياب|أم كلثوم|مهرجانات|أغاني أجنبي
+طريقة الصلح|اعتذار مباشر|هدية|هزار|استنى التاني يبدأ
+أهم حاجة في بيت المستقبل|مطبخ كبير|بلكونة حلوة|شاشة كبيرة|هدوء
+شغلانة بيت مرفوضة تمامًا|غسيل المواعين|الكي|التنضيف|الطبخ
+اللون المفضل|أسود|أزرق|أحمر|أبيض
+أكتر تطبيق مفتوح|واتساب|فيسبوك|تيك توك|إنستجرام
+الهدية الأحسن|حاجة معمولة بالإيد|موبايل|برفان|سفرية
+وقت التوتر|أكل|نوم|كلام مع حد|مشي
+سندوتش آخر الليل|شاورما|كبدة|برجر|فول وطعمية
+الأهم في الشريك|الحنية|خفة الدم|الاحترام|الطموح
+ترتيب الدولاب|مترتب جدًا|نص نص|كارثة|حد تاني بيرتبه
+رد الفعل على مفاجأة|صريخ|دموع|ضحك|كسوف
+مين بيقول آسف الأول؟|أنا دايمًا|التاني دايمًا|اللي غلط|محدش
+أول حاجة بتلفت النظر في حد|العينين|الضحكة|الأسلوب|اللبس
+يوم إجازة من غير خطط|نوم|مسلسلات|زيارة الأهل|خروج
+أكل حرّاق؟|كل ما زاد أحسن|شوية بس|مستحيل|حسب المزاج
+الميعاد الساعة 7، الوصول؟|6:45|7 بالظبط|7:30|لسه بيلبس
+الكلمة اللي بتدوّب|وحشتني|بحبك|فخور بيك|ربنا يخليك ليا`.split('\n').map(l=>{const[q,...o]=l.split('|');return{q,o}});
+const QUIZ=`أفلام ومسلسلات
+مين بطل فيلم "الناظر"؟|علاء ولي الدين|محمد هنيدي|أحمد حلمي|هاني رمزي
+مين عمل شخصية "اللمبي"؟|محمد سعد|أحمد آدم|محمد هنيدي|أشرف عبد الباقي
+فيلم "الكيت كات" إخراج مين؟|داوود عبد السيد|يوسف شاهين|شريف عرفة|عاطف الطيب
+مين مخرج فيلم "باب الحديد"؟|يوسف شاهين|صلاح أبو سيف|كمال الشيخ|حسن الإمام
+مين بطل فيلم "تيتانيك" 1997؟|ليوناردو دي كابريو|براد بيت|توم كروز|مات ديمون
+مسلسل "لن أعيش في جلباب أبي" بطولة مين؟|نور الشريف|يحيى الفخراني|محمود عبد العزيز|صلاح السعدني
+مسلسل "رأفت الهجان" بطولة مين؟|محمود عبد العزيز|نور الشريف|عادل إمام|أحمد زكي
+مين بطل فيلم "عسل إسود"؟|أحمد حلمي|أحمد مكي|كريم عبد العزيز|أحمد عز
+"الكبير أوي" بطولة مين؟|أحمد مكي|أحمد أمين|محمد سعد|بيومي فؤاد
+الأسد الصغير في "الأسد الملك" اسمه إيه؟|سيمبا|موفاسا|سكار|تيمون
+مدرسة هاري بوتر اسمها إيه؟|هوجورتس|نارنيا|جوثام|واكاندا
+مين مثّل دور السادات في "أيام السادات"؟|أحمد زكي|نور الشريف|محمود ياسين|حسين فهمي
+#كورة
+كام لاعب للفريق في الملعب؟|11|10|12|9
+مين كسب كأس العالم 2022؟|الأرجنتين|فرنسا|كرواتيا|البرازيل
+كأس العالم 2018 كانت فين؟|روسيا|البرازيل|قطر|جنوب أفريقيا
+أكتر منتخب كسب كأس العالم للرجال؟|البرازيل|ألمانيا|إيطاليا|الأرجنتين
+النادي الأهلي اتأسس سنة كام؟|1907|1911|1920|1899
+محمد صلاح راح ليفربول من أنهي نادي؟|روما|تشيلسي|بازل|فيورنتينا
+لون فانلة الزمالك الأساسي؟|أبيض بخطين حمر|أحمر|أصفر|أزرق
+الشوط الواحد كام دقيقة؟|45|40|50|30
+لاعب جاب 3 أهداف في ماتش واحد، ده اسمه إيه؟|هاتريك|سوبر|دربي|بلانتي
+ستاد "كامب نو" بتاع أنهي نادي؟|برشلونة|ريال مدريد|إشبيلية|فالنسيا
+مصر كسبت كأس الأمم الأفريقية ورا بعض 2006 و2008 و؟|2010|2012|2004|2014
+منتخب المغرب وصل لإيه في كأس العالم 2022؟|نصف النهائي|ربع النهائي|النهائي|دور الـ16
+#أكل وشرب
+الجواكامولي بيتعمل من إيه؟|أفوكادو|بسلة|خيار|كيوي
+السوشي أكل أنهي بلد؟|اليابان|الصين|كوريا|تايلاند
+الطحينة بتتعمل من إيه؟|سمسم|حمص|فول سوداني|لوز
+الشوكولاتة أصلها حبوب إيه؟|الكاكاو|البن|الخروب|البندق
+الحمص الشامي أساسه إيه؟|حمص وطحينة|فول وزيت|عدس وليمون|باذنجان وطحينة
+البابا غنوج أساسها إيه؟|باذنجان|كوسة|بطاطس|فلفل
+أغلى بهار في العالم بالوزن؟|الزعفران|الفانيليا|الحبهان|القرفة
+الموتزاريلا الأصلية من أنهي بلد؟|إيطاليا|فرنسا|سويسرا|اليونان
+الباييلا أكلة من أنهي بلد؟|إسبانيا|المكسيك|إيطاليا|البرتغال
+الزبيب أصله إيه؟|عنب|بلح|تين|مشمش
+القراصيا أصلها إيه؟|برقوق|عنب|تين|كرز
+الكرواسون مشهور في أنهي بلد؟|فرنسا|ألمانيا|إنجلترا|هولندا
+#بلاد وعواصم
+عاصمة أستراليا؟|كانبرا|سيدني|ملبورن|بيرث
+عاصمة كندا؟|أوتاوا|تورونتو|مونتريال|فانكوفر
+عاصمة تركيا؟|أنقرة|إسطنبول|إزمير|أنطاليا
+عاصمة البرازيل؟|برازيليا|ريو دي جانيرو|ساو باولو|سلفادور
+أكبر دولة في العالم مساحة؟|روسيا|كندا|الصين|أمريكا
+أصغر دولة في العالم؟|الفاتيكان|موناكو|سان مارينو|مالطا
+أكبر محيط في العالم؟|الهادي|الأطلنطي|الهندي|المتجمد الشمالي
+برج بيزا المايل في أنهي بلد؟|إيطاليا|فرنسا|إسبانيا|اليونان
+مدينة البتراء في أنهي بلد؟|الأردن|سوريا|لبنان|السعودية
+عاصمة المغرب؟|الرباط|الدار البيضاء|مراكش|فاس
+تاج محل في أنهي بلد؟|الهند|باكستان|إيران|بنجلاديش
+أعلى جبل في العالم؟|إفرست|كليمنجارو|كي 2|مون بلان
+#علوم وحيوانات
+أقرب كوكب للشمس؟|عطارد|الزهرة|المريخ|الأرض
+أكبر كوكب في المجموعة الشمسية؟|المشتري|زحل|أورانوس|نبتون
+أكبر حيوان في العالم؟|الحوت الأزرق|الفيل|الزرافة|القرش
+الأخطبوط عنده كام قلب؟|3|1|2|8
+أسرع حيوان بري؟|الفهد الصياد|الأسد|الغزال|الحصان
+العنكبوت عنده كام رجل؟|8|6|10|12
+الرمز الكيميائي للدهب؟|Au|Ag|Go|Fe
+كام عضمة في جسم الإنسان البالغ؟|206|180|250|312
+الكوكب الأحمر هو؟|المريخ|المشتري|الزهرة|عطارد
+أنهي طائر مابيطيرش؟|البطريق|الصقر|البطة البرية|النورس
+المية بتغلي عند كام درجة على مستوى البحر؟|100 مئوية|90 مئوية|120 مئوية|80 مئوية
+أكبر عضو في جسم الإنسان؟|الجلد|الكبد|المخ|الرئة
+#مصر وتاريخها
+مين باني الهرم الأكبر؟|خوفو|خفرع|منقرع|زوسر
+مقبرة توت عنخ آمون اتكشفت سنة كام؟|1922|1902|1945|1882
+قناة السويس اتفتحت للملاحة سنة كام؟|1869|1882|1859|1901
+مين كتب "أولاد حارتنا"؟|نجيب محفوظ|طه حسين|يوسف إدريس|توفيق الحكيم
+نجيب محفوظ أخد نوبل سنة كام؟|1988|1978|1995|2001
+معبد أبو سمبل بناه مين؟|رمسيس الثاني|حتشبسوت|أخناتون|تحتمس الثالث
+مين مؤسس مدينة الإسكندرية؟|الإسكندر الأكبر|كليوباترا|بطليموس الثاني|يوليوس قيصر
+حجر رشيد موجود دلوقتي فين؟|المتحف البريطاني|اللوفر|المتحف المصري|متحف برلين
+مين فك رموز الهيروغليفية؟|شامبليون|هوارد كارتر|نابليون|بلزوني
+لقب "كوكب الشرق" لمين؟|أم كلثوم|فيروز|وردة|أسمهان
+لقب "العندليب الأسمر" لمين؟|عبد الحليم حافظ|فريد الأطرش|محمد فوزي|محرم فؤاد
+مين مؤلف كتاب "الأيام"؟|طه حسين|عباس العقاد|نجيب محفوظ|أحمد شوقي`.split('\n#').map(c=>{const[n,...l]=c.split('\n');return{n,q:l.map(x=>{const[q,...o]=x.split('|');return{q,o}})}});
+QUIZ.push({n:'من كله',q:QUIZ.flatMap(c=>c.q)});
+const SEC=15;
+const TRUTH=`إيه أول حاجة خدت بالك منها فيّا؟
+إمتى حسيت إن الموضوع بقى جد؟
+إيه أكتر موقف ضحكك واحنا مع بعض؟
+حاجة نفسك أعملها أكتر؟
+إيه الحاجة اللي بتغيّر عليّا منها ومش بتقول؟
+إيه أكتر رسالة مني قريتها أكتر من مرة؟
+لو هنرجع يوم واحد من أيامنا، هيبقى أنهي يوم؟
+إيه أول انطباع خدته عني، بصراحة؟
+إيه أكتر حاجة بتتخيلها في بيتنا؟
+مرة زعلت مني وماقلتش؟ كانت ليه؟
+إيه أكتر صفة فيّا نفسك ولادنا ياخدوها؟
+إيه العادة اللي عندي وبتستفزك؟
+إيه أكتر حاجة حكيتها عني لصحابك؟
+إيه الحلم اللي نفسك نحققه سوا في أول سنة جواز؟
+إيه أحلى هدية جاتلك مني، وليه؟
+إمتى آخر مرة افتكرتني من غير سبب؟
+إيه أكتر حاجة خايف منها في الجواز؟
+كدبة بيضا قلتها لي؟ اعترف.
+أغنية بتفكرك بيّا؟
+لو هتوصفني بتلات كلمات بس؟`.split('\n');
+const DARE=`سجّل فويس بتغني فيه مقطع من أغنيتنا.
+ابعت سيلفي بأغرب وش تعرف تعمله.
+اكتب رسالة حب بالفصحى من سطرين.
+ابعت آخر صورة أكل على موبايلك.
+قلّد طريقة كلامي في فويس عشر ثواني.
+اتكلم زي مذيع نشرة الأخبار واوصف يومنا.
+ابعت أقدم صورة لينا على موبايلك.
+ارسم وشّي في 30 ثانية وابعت الرسمة.
+قول خمس حاجات بتحبها فيّا من غير ما تقف.
+غيّر اسمي عندك لاسم دلع جديد وابعت سكرين شوت.
+احكي نكتة. لو ماضحكتش، احكي واحدة كمان.
+ابعت فويس بتدعيلي فيه دعوة حلوة.
+اكتب بيتين شعر فيهم اسمي.
+مثّل مشهد طلب الجواز من فيلم عربي قديم.
+اعمل عشر ضغط أو عشر سكوات وعدّ بصوت عالي.
+ابعت ثلاث إيموجي يحكوا قصتنا، وأنا أخمّن.
+اختار مكان خروجتنا الجاية دلوقتي حالًا.
+صوّر أول حاجة على يمينك واعمل لها إعلان.
+قول جملة حلوة عني من غير حرف الألف.
+اوعد بحاجة صغيرة تعملها لي الأسبوع ده.`.split('\n');
+const VERD=['عزومة على حسابك الخروجة الجاية','فويس اعتذار رسمي عن الخسارة','اختيار الفيلم ليّا لمدة شهر','صورتي خلفية موبايلك يومين'];
+const IDEAS=['أول مرة اتقابلنا كانت فين؟','أول أكلة أكلناها سوا؟','مين اللي بدأ الكلام؟','أول هدية بينا كانت إيه؟','أكتر موقف مضحك يوم الخطوبة؟','أول خروجة كانت فين؟'];
+const N=10;
+// ---------- أدوات ----------
+const $=i=>document.getElementById(i),app=$('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rid=()=>Math.random().toString(36).slice(2,10);
+function rng(s){let h=9;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),387420489);return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const shuf=(a,s)=>{a=[...a];const r=rng(s);for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const range=n=>[...Array(n).keys()];
+const KEY='boat-for-two-1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+// ---------- الحالة ----------
+// كل لاعب يملك حالته هو بس. g مشتركة وأعلى رقم v هو اللي بيكسب.
+let mine=saved.mine||{pid:rid(),name:'',av:0};
+let g=saved.g||{v:0,game:null,s0:rid(),kp:0,tp:0,dp:0,wins:{}};
+let mems=saved.mems||range(3).map(i=>({q:IDEAS[i],a:'',b:'',c:'',n:''}));
+let last=saved.last||null; // آخر شريك
+let other=null,here=false,room=null,net='wait',local=null;
+const ui={edit:!mine.name};
+const me=()=>local?local.p[local.i]:mine;
+const ot=()=>local?local.p[1-local.i]:other;
+const by=pid=>[me(),ot()].find(p=>p&&p.pid===pid);
+const G=()=>local?local.g:g;
+const w=(p,m,f)=>p&&p.av===1?f:m;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({mine,g,mems,last}))}catch{}}
+function sync(){save();if(room&&!local&&mine.name)room.presence({p:{pid:mine.pid,name:mine.name,av:mine.av,in:mine.in||null,m:g.game==='story'&&mine.m||null},g}).catch(()=>{});render()}
+function put(x){const n={...G(),...x,v:G().v+1};if(local)local.g=n;else g=n;sync()}
+const key=()=>[G().id,G().r,G().st||0].join(':');
+const inp=p=>p&&p.in&&p.in.k===key()?p.in.val:undefined;
+function give(val){me().in={k:key(),val};sync()}
+function start(game){const o=[me().pid,ot().pid].sort();put({id:rid(),game,order:Math.random()<.5?o:o.reverse(),r:0,st:0,sc:{},ph:'pick',sw:0,b:'.........',t:0,f:[],m:{},stars:0,end:false})}
+const plus=(sc,pid)=>pid?{...sc,[pid]:(sc[pid]||0)+1}:sc;
+function finish(sc,x={}){const[a,b]=G().order,A=sc[a]||0,B=sc[b]||0;put({sc,end:true,wins:A===B?G().wins:plus(G().wins,A>B?a:b),...x})}
+// ---------- الرسم ----------
+const eye=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.12}" fill="#fff"/><circle cx="${x}" cy="${y+.4}" r="${r*.78}" fill="url(#ge)"/><circle cx="${x-r*.28}" cy="${y-r*.32}" r="${r*.3}" fill="#fff"/><circle cx="${x+r*.3}" cy="${y+r*.38}" r="${r*.14}" fill="#fff"/>`;
+const PIC=['waleed','maryouma'];
+const face=av=>`<image href="${PIC[+av===1?1:0]}-face.webp" width="64" height="64"/>`;
+const fsvg=av=>`<svg viewBox="0 0 64 64" aria-hidden="true">${face(av)}</svg>`;
+const port=av=>`<img src="${PIC[av]}.webp" width="640" height="760" alt="">`;
+const NAME=['وليد','مريومة'];
+const seat=(p,x,col)=>`<g transform="translate(${x} 92)">${p?`<image href="${PIC[p.av===1?1:0]}.webp" x="-29" y="-42" width="122" height="145"/>`:`<g fill="#ffffff22" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 6"><path d="M-2 102q0-38 34-38t34 38z"/><circle cx="32" cy="32" r="25"/></g>`}<path d="M-14 100h92l-9 90H-5z" fill="${p?col:'#54298c'}"/><path d="M-14 100h92l-2 14h-88z" fill="#fff" opacity=".45"/><ellipse cx="32" cy="100" rx="20" ry="7" fill="#8f0f38"/><path d="M14 98q0-15 18-15t18 15q-18 7-36 0z" fill="#ff3b5f"/></g>`;
+const CAT=`<g class="cat"><path d="M148 214q-6-66 52-66t52 66z" fill="#22093f"/><path d="M182 152l18 22 18-22 6 62h-48z" fill="#fff"/><path d="M200 170l-22-11v22zM200 170l22-11v22z" fill="#ff3b5f"/><circle cx="200" cy="170" r="5" fill="#8f0f38"/>
+<path d="M150 84l4-44 30 22zM250 84l-4-44-30 22z" fill="#ff8a3c"/><path d="M157 72l2-20 15 12zM243 72l-2-20-15 12z" fill="#ff7ac8"/><path d="M146 104q0-48 54-48t54 48-54 50-54-50z" fill="#ff8a3c"/><path d="M200 154q54-4 54-50 0-24-14-36 4 60-40 86z" fill="#e0662a"/><path d="M168 130q6-22 32-16 26-6 32 16-8 24-32 24t-32-24z" fill="#ffe6cf"/>
+<path d="M176 64l5-40h38l5 40q-24 8-48 0z" fill="#d1123f"/><path d="M206 24h13l5 40q-8 3-15 3z" fill="#970b2e"/><ellipse cx="200" cy="24" rx="19" ry="5" fill="#ff3b5f"/><path d="M200 24q26-4 28 10v16" fill="none" stroke="#22093f" stroke-width="3"/><path d="M224 48h8l2 14h-12z" fill="#22093f"/>
+<path d="M164 98q10-11 22 0M214 94q12-6 22 3" stroke="#22093f" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="176" cy="106" rx="8" ry="9" fill="#fff"/><ellipse cx="224" cy="106" rx="8" ry="9" fill="#fff"/><circle cx="179" cy="107" r="4.5" fill="#22093f"/><circle cx="227" cy="107" r="4.5" fill="#22093f"/><path d="M194 119h12l-6 7z" fill="#d1123f"/><path d="M200 126q-3 11-14 7m14-7q4 14 20 4" stroke="#22093f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M160 122l-24-5m24 13l-23 4M240 122l24-5m-24 13l23 4" stroke="#fff" stroke-width="2"/></g>`;
+function scene(sm){const pre=!mine.name,a=pre?{av:0}:me(),b=pre?{av:1}:ot();return`<svg viewBox="${sm?'0 48 400 160':'0 0 400 260'}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="قطة لابسة طربوش بتقدّم مسابقة بين لاعبين على مسرح نيون">
+<defs><linearGradient id="fl" x2="0" y2="1"><stop stop-color="#5a0f9c"/><stop offset="1" stop-color="#e0229b"/></linearGradient></defs>
+<circle cx="200" cy="130" r="118" fill="#6414d8"/><path d="M200 12a118 118 0 0 1 0 236q70-120 0-236z" fill="#4c0cae"/>
+<g fill="none" stroke="#2fe3ff" stroke-width="5"><path d="M200-70L-20 150l130 130M200-70l220 220-130 130"/><path d="M200-104L-54 150M200-104l254 254" stroke-width="2" opacity=".6"/></g>
+<g fill="none" stroke="#ff3fb4" stroke-width="4"><path d="M-420 20l110 110-110 110M820 20L710 130l110 110M-260 40l90 90-90 90M660 40l-90 90 90 90"/></g>
+<g fill="#ffe14a"><path d="M44 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM352 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM-120 70l5 12 12 5-12 5-5 12-5-12-12-5 12-5zM520 70l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/></g>
+<rect x="-1500" y="206" width="3400" height="90" fill="url(#fl)"/><g stroke="#ff9ade" stroke-width="2" opacity=".6"><path d="M-700 206h1800M-700 226h1800M120 206L60 266M280 206l60 60M20 206l-120 60M380 206l120 60M-120 206l-220 60M520 206l220 60"/></g>
+${CAT}${seat(b,34,'#2fe3ff')}${seat(a,302,'#ff7ac8')}</svg>`}
+const SYM=['<path d="M32 54S8 40 8 23a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 31-24 31z" fill="#d42a50"/>','<path d="M32 6l8 17 19 2-14 13 4 19-17-10-17 10 4-19L5 25l19-2z" fill="#e79a12"/>','<path d="M42 8a25 25 0 1 0 14 34A21 21 0 0 1 42 8z" fill="#5c4bb0"/>','<path d="M6 32q18-22 38-4l14-12v32L44 36Q24 54 6 32z" fill="#0d7f94"/><circle cx="19" cy="30" r="3" fill="#fff"/>','<g fill="#f0687c"><circle cx="32" cy="15" r="10"/><circle cx="49" cy="28" r="10"/><circle cx="42" cy="47" r="10"/><circle cx="22" cy="47" r="10"/><circle cx="15" cy="28" r="10"/></g><circle cx="32" cy="33" r="9" fill="#ffd98a"/>','<path d="M8 50L5 18l15 13L32 10l12 21 15-13-3 32z" fill="#c4541c"/><rect x="8" y="50" width="48" height="7" fill="#83300c"/>'];
+const sym=i=>`<svg viewBox="0 0 64 64" aria-hidden="true">${SYM[i]}</svg>`;
+const ART=[`<circle cx="85" cy="44" r="40" fill="#22093f"/><path d="M85 44V4a40 40 0 0 1 34.600 60z" fill="#ff3fb4"/><path d="M66 32q2-17 20-17 19 1 19 16 0 11-18 17v7" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="87" cy="71" r="6.500" fill="#fff"/><path d="M22 20l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM146 50l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#d1123f"/>`,`<g transform="translate(8 8)">${face(0)}</g><g transform="translate(98 8)">${face(1)}</g><path d="M72 20h24q8 0 8 8v8q0 8-8 8h-6l-8 9v-9h-10q-8 0-8-8v-8q0-8 8-8z" fill="#fff"/><path d="M78 27q6-5 10 0 1 4-5 6m0 5v1" stroke="#d42a50" stroke-width="3.4" fill="none" stroke-linecap="round"/>`,
+`<g transform="rotate(-12 60 45)"><rect x="34" y="10" width="46" height="64" rx="7" fill="#d42a50"/><g transform="translate(41 26) scale(.5)">${SYM[1].replace('#e79a12','#fff')}</g></g><g transform="rotate(10 110 45)"><rect x="84" y="10" width="46" height="64" rx="7" fill="#fff"/><g transform="translate(91 26) scale(.5)">${SYM[0]}</g></g>`,
+`<path d="M58 6h54v24q0 24-27 26-27-2-27-26z" fill="#c4541c"/><path d="M58 14H42q0 24 20 26m50-26h16q0 24-20 26" fill="none" stroke="#c4541c" stroke-width="6"/><path d="M80 54h10v12h14v10H66V66h14z" fill="#83300c"/><path d="M68 12v16q0 12 8 18" stroke="#ffc6a1" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+`<path d="M8 70q26-30 54-14t46-14 50-24" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="2 13" stroke-linecap="round"/><g transform="translate(4 38) scale(.5)">${SYM[0]}</g><g transform="translate(72 24) scale(.45)">${SYM[4]}</g><path d="M146 40V4l20 9-20 9" fill="#d42a50" stroke="#83300c" stroke-width="3"/>`];
+const NAMES=[['quiz','بارتي المعلومات','اختاروا موضوع وجاوبوا بسرعة، الأسرع نقطه أكتر'],['know','مين يعرف التاني؟','10 أسئلة، خمّن اختيار التاني'],['cards','صراحة ولا تحدي','كروت بالدور، والتاني يحكم'],['duel','المنافسة','XO وسرعة وذاكرة، والكسبان يحكم'],['story','رحلتنا','محطات من ذكرياتكم انتوا']];
+const btn=(a,t,c='',v='',d=0)=>`<button class="${c}" data-a="${a}" data-v="${esc(v)}" ${d?'disabled':''}>${t}</button>`;
+const wait=t=>`<p class="muted" role="status">${t}</p>`;
+const nm=p=>esc(p?p.name:NAME[1-mine.av]);
+// ---------- الشاشات ----------
+const profile=()=>`<div class="card"><h2>مين ماسك الموبايل؟</h2><div class="avs">${NAME.map((n,i)=>btn('iam',port(i)+`<span class="big">أنا ${n}</span>`,'',i)).join('')}</div></div>`;
+function home(){
+ if(ui.edit)return`<div class="home"><h1>بارتي وليد ومريومة</h1><p>مسابقة معلومات وأربع ألعاب ليكم انتوا الاتنين، كل واحد من موبايله.</p></div>${profile()}`;
+ const o=ot(),ok=o&&(local||here);let top;
+ if(ok){const W=G().wins||{},a=W[me().pid]||0,b=W[o.pid]||0;top=`<div class="home"><h1>${nm(me())} و${nm(o)}</h1><p>${a+b&&o.av!==me().av?`الفوز لحد دلوقتي: ${nm(me())} ${+a}، ${nm(o)} ${+b}.`:o.av===me().av?'انتوا الاتنين اخترتوا نفس الشخصية. حد فيكم يدوس بدّل الشخصية.':'الاتنين هنا. اختاروا لعبة وهتفتح عندكم انتوا الاتنين.'}</p></div>`}
+ else top=`<div class="home"><h1>أهلًا ${nm(mine)}</h1><p role="status">${window.linkMsg||(net==='on'?`مستنيين ${nm(null)}. اللعبة هتفتح لوحدها أول ما ${w({av:1-mine.av},'يدخل','تدخل')}.`:'بنوصّل الموبايلين…')}</p></div>
+ <div class="card"><h2>عشان تلعبوا من موبايلين</h2><p>ابعت اللينك ده لـ${nm(null)}، وافتحوه في نفس الوقت. مش محتاج حساب ولا تسجيل.</p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('يلا نلعب! '+inviteLink())}">ابعت اللينك على واتساب</a>${btn('copy',ui.cp||'انسخ اللينك')}${btn('two','العبوا على موبايل واحد دلوقتي','')}</div>`;
+ return top+`<div class="games">${NAMES.map((n,i)=>`<button data-a="start" data-v="${n[0]}" ${ok?'':'disabled'}><svg viewBox="0 0 170 84" aria-hidden="true">${ART[i]}</svg><span class="big">${n[1]}</span><span>${n[2]}</span></button>`).join('')}</div><div class="row">${local?btn('exitlocal','رجوع للعب من موبايلين','line'):btn('edit','بدّل الشخصية','line')}</div>`}
+const handoff=()=>local?`<div class="row">${btn('swap',`الموبايل مع ${nm(me())}. سلّمه لـ${nm(ot())}`,'line')}</div>`:'';
+function bar(){const s=G().sc||{};return`<div class="bar"><div class="who">${fsvg(me().av)}<span>${nm(me())}</span></div><span class="big">${+(s[me().pid]||0)} : ${+(s[ot().pid]||0)}</span><div class="who ${local||here?'':'off'}">${fsvg(ot().av)}<span>${nm(ot())}</span></div></div>${!local&&!here?wait(`${nm(ot())} مش على الخط دلوقتي. اللعبة محفوظة ومستنية.`):''}`}
+const steps=(n,r)=>`<div class="steps" role="img" aria-label="الجولة ${r+1} من ${n}">${range(n).map(i=>`<i class="${i<=r?'on':''}"></i>`).join('')}</div>`;
+const knowQ=()=>KNOW[shuf(range(KNOW.length),G().s0)[(G().kp+G().r)%KNOW.length]];
+function know(){const q=knowQ(),sub=by(G().order[G().r%2]),I=sub===me(),a=inp(me()),b=inp(ot()),done=a!=null&&b!=null,real=I?a:b,gs=I?b:a;
+ return steps(N,G().r)+`<div class="card"><p class="muted">${I?`السؤال عنك. ${w(me(),'جاوب','جاوبي')} بصراحة، و${nm(ot())} ${w(ot(),'بيخمّن','بتخمّن')}.`:`السؤال عن ${nm(sub)}. ${w(me(),'خمّن','خمّني')} الاختيار.`}</p><h2>${q.q}</h2><div class="opts">${q.o.map((o,i)=>`<button data-a="ans" data-v="${i}" aria-pressed="${a===i}" class="${done&&i===real?'right':''}" ${a!=null?'disabled':''}>${o}${done&&i===gs?`<small>التخمين</small>`:''}</button>`).join('')}</div>${done?`<p class="say big">${real===gs?'صح! نقطة لـ'+nm(I?ot():me()):'لا، الإجابة: '+q.o[real]}</p>${btn('knext',G().r+1<N?'السؤال اللي بعده':'النتيجة','go')}`:a!=null?wait(`مستنيين ${nm(ot())}.`):''}</div>`}
+const quizQ=()=>{const c=QUIZ[G().cat],p=((G().qp||{})[G().cat]||0)+G().r;return c.q[shuf(range(c.q.length),G().s0+'q'+G().cat)[p%c.q.length]]};
+let Q={},auto;const left=()=>Math.max(0,SEC-(performance.now()-Q.t0)/1000);
+function quiz(){if(G().ph==='pick')return`<div class="card"><h2>هتتسابقوا في إيه؟</h2><p class="muted">أول واحد يختار، يبدأ عند الاتنين. 10 أسئلة، و${SEC} ثانية لكل سؤال.</p><div class="cats">${QUIZ.map((c,i)=>btn('cat',c.n,i===6?'go':'',i)).join('')}</div></div>`;
+ const q=quizQ(),a=inp(me()),b=inp(ot()),done=a&&b,k=key()+me().pid;if(!a&&Q.k!==k)Q={k,t0:performance.now()};
+ const pts=(p,v)=>`<p>${nm(p)}: ${+v.p?`صح، ${+v.p} نقطة`:v.a<0?'الوقت خلص':'غلط'}</p>`;
+ return steps(N,G().r)+`<div class="card"><p class="muted">${QUIZ[G().cat].n}، سؤال ${G().r+1} من ${N}</p>${a?'':`<div class="time"><span id="sec"></span><div><i id="tb"></i></div></div>`}<h2>${q.q}</h2><div class="opts quiz ${done?'done':''}">${shuf(range(4),G().id+G().r).map(i=>`<button data-a="qa" data-v="${i}" aria-pressed="${!!a&&a.a===i}" class="${done&&!i?'right':''}" ${a?'disabled':''}>${q.o[i]}</button>`).join('')}</div>${done?pts(me(),a)+pts(ot(),b)+btn('qnext',G().r+1<N?'السؤال اللي بعده':'النتيجة','go'):a?wait(`إجابتك اتسجلت. مستنيين ${nm(ot())}.`):''}</div>`}
+setInterval(()=>{const e=$('sec');if(!e)return;const l=left();e.textContent=Math.ceil(l);$('tb').style.width=l/SEC*100+'%';if(l<=0)give({a:-1,p:0})},100);
+const deck=()=>{const T=G().kind==='t',a=T?TRUTH:DARE;return a[shuf(range(a.length),G().s0+G().kind)[(T?G().tp:G().dp)%a.length]]};
+function cards(){const d=by(G().order[G().r%2]),I=d===me();let x;
+ if(G().ph==='pick')x=I?`<h2>دورك، ${w(me(),'اختار','اختاري')}</h2><div class="row">${btn('pick','صراحة','go','t')}${btn('pick','تحدي','go','d')}</div>`:`<h2>دور ${nm(d)}</h2>${wait('مستنيين الاختيار: صراحة ولا تحدي؟')}`;
+ else x=`<p class="muted">${G().kind==='t'?'صراحة':'تحدي'} لـ${nm(d)}</p><p class="big say">${deck()}</p>${I?wait(`${w(me(),'جاوب أو نفّذ','جاوبي أو نفّذي')} مكالمة أو على الشات، و${nm(ot())} ${w(ot(),'هيحكم','هتحكم')}.`)+(G().sw?'':btn('chg','بدّل الكرت (مرة واحدة)')):`<div class="row">${btn('judge','اتعمل، نقطة','go',1)}${btn('judge','هروب، ولا نقطة','',0)}</div>`}`;
+ return steps(N,G().r)+`<div class="card">${x}</div>`}
+const LN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const xoW=b=>{for(const[x,y,z]of LN)if(b[x]!=='.'&&b[x]===b[y]&&b[y]===b[z])return+b[x];return b.includes('.')?null:-1};
+const memD=()=>shuf([...range(6),...range(6)],G().id);
+const avg=t=>Math.round(t.reduce((a,b)=>a+b,0)/t.length);
+function memW(){const c=[0,0];for(const k in G().m)c[G().m[k]]++;return{c,done:c[0]+c[1]===6,win:c[0]===c[1]?-1:c[0]>c[1]?0:1}}
+function duel(){const o=G().order,turn=by(o[G().t]),I=turn===me(),st=G().st;let x;
+ const res=win=>`<p class="big say">${win<0?'تعادل، ولا نقطة':'نقطة لـ'+nm(by(o[win]))}</p>${btn('dnext',st<2?'التحدي اللي بعده':'النتيجة','go',win)}`;
+ const tl=I?`<h2>دورك</h2>`:`<h2>دور ${nm(turn)}</h2>`;
+ if(st===0){const W=xoW(G().b);x=(W==null?tl:'<h2>XO</h2>')+`<div class="xo">${[...G().b].map((c,i)=>`<button data-a="xo" data-v="${i}" aria-label="خانة ${i+1}${c==='.'?' فاضية':' '+nm(by(o[+c]))}" ${c!=='.'||!I||W!=null?'disabled':''}>${c==='.'?'':fsvg(by(o[+c]).av)}</button>`).join('')}</div>${W==null?'':res(W)}`}
+ else if(st===1){const a=inp(me()),b=inp(ot());
+  if(a&&b){const A=avg(a),B=avg(b);x=`<h2>سرعة رد الفعل</h2><p class="say big">${nm(me())}: ${A} مللي ثانية<br>${nm(ot())}: ${B} مللي ثانية</p>${res(A===B?-1:o.indexOf((A<B?me():ot()).pid))}`}
+  else if(a)x=`<h2>متوسطك ${avg(a)} مللي ثانية</h2>${wait(`مستنيين ${nm(ot())}.`)}`;
+  else{const z=rx();x=`<h2>سرعة رد الفعل</h2><p>لما اللون يبقى أخضر، ${w(me(),'دوس','دوسي')} فورًا. ثلاث محاولات، والبدري عليه ثانية كاملة.</p><button class="pad ${z.s}" data-a="pad">${z.s==='wait'?'استنى…':z.s==='now'?'دوس!':z.t.length?`${z.t.at(-1)} مللي ثانية<br>المحاولة ${z.t.length+1} من 3`:'ابدأ'}</button>`}}
+ else if(st===2){const D=memD(),W=memW();x=(W.done?'<h2>الذاكرة</h2>':tl)+`<p class="muted">${nm(by(o[0]))}: ${W.c[0]} أزواج، ${nm(by(o[1]))}: ${W.c[1]} أزواج</p><div class="mem">${D.map((s,i)=>{const got=G().m[s]!=null,up=got||G().f.includes(i);return`<button data-a="mem" data-v="${i}" class="${got?'gone':up?'up':''}" aria-label="كارت ${i+1}${up?' مفتوح':''}" ${up||!I||G().f.length>1?'disabled':''}>${up?sym(s):''}</button>`}).join('')}</div>${W.done?res(W.win):''}`}
+ return steps(3,st)+`<div class="card">${x}</div>`}
+function verdict(){const s=G().sc,A=s[me().pid]||0,B=s[ot().pid]||0,a=inp(me()),b=inp(ot());return`<div class="card"><h2>${A===B?'تعادل! كل واحد يحكم على التاني':'الكسبان: '+nm(A>B?me():ot())}</h2>${A>=B?(a?`<p>حكمك على ${nm(ot())}:</p><p class="say big">${esc(a)}</p>`:`<p>${w(me(),'اختار','اختاري')} الحكم على ${nm(ot())}:</p><div class="opts">${VERD.map(v=>btn('verd',v,'',v)).join('')}</div><label>أو ${w(me(),'اكتب','اكتبي')} حكم من عندك<input id="verd" maxlength="80" value="${esc(ui.verd)}"></label>${btn('verdown','نفّذ الحكم','go')}`):''}${B>=A?(b?`<p>${nm(ot())} ${w(ot(),'حكم','حكمت')} عليك:</p><p class="say big">${esc(b)}</p>`:wait(`${nm(ot())} ${w(ot(),'بيفكر','بتفكر')} في الحكم عليك.`)):''}</div>`}
+const ok4=m=>m&&m.q.trim()&&m.a.trim()&&m.b.trim()&&m.c.trim();
+const stages=()=>{const[a,b]=G().order.map(by),A=a.m||[],B=b.m||[],L=[];for(let i=0;i<3;i++){if(A[i])L.push({m:A[i],by:a});if(B[i])L.push({m:B[i],by:b})}return L};
+function map(n,r){const P=range(n+1).map(i=>[330-i*300/n,78+Math.sin(i*1.7)*26]);return`<svg viewBox="0 0 360 130" role="img" aria-label="${r>=n?'وصلتوا':`المحطة ${r+1} من ${n}`}"><polyline points="${P.map(p=>p.join()).join(' ')}" fill="none" stroke="#ffffff80" stroke-width="5" stroke-dasharray="1 11" stroke-linecap="round"/>${P.map(([x,y],i)=>i===n?`<path d="M${x} ${y+8}v-46l26 11-26 11" fill="#ffb3b5" stroke="#fff" stroke-width="3"/>`:`<circle cx="${x}" cy="${y}" r="11" fill="${i<r?'#ffb3b5':'#ffffff'}" opacity="${i<=r?1:.5}"/>`).join('')}<g transform="translate(${P[Math.min(r,n)][0]-27} ${P[Math.min(r,n)][1]-46})"><g transform="scale(.5)">${face(me().av)}</g><g transform="translate(24) scale(.5)">${face(ot().av)}</g><path d="M-4 28h64q-6 18-18 18H14Q0 46-4 28z" fill="#d42a50" stroke="#fff" stroke-width="2"/></g></svg>`}
+function story(){
+ if(G().st===0){const a=inp(me()),b=inp(ot());if(a)return`<div class="card"><h2>محطاتك جاهزة</h2>${b?btn('sgo','يلا نبحر','go'):wait(`مستنيين ${nm(ot())} ${w(ot(),'يخلّص محطاته','تخلّص محطاتها')}.`)}${btn('sedit','عدّل محطاتي')}</div>`;
+  const M=mm();return`<div class="card"><h2>${w(me(),'اكتب','اكتبي')} محطاتك</h2><p>من محطة لتلات محطات. كل محطة سؤال عن ذكرى بينكم، و${nm(ot())} ${w(ot(),'هيجاوب','هتجاوب')}. المحطة اللي ناقصة إجابات مش هتتحسب.</p>${range(3).map(i=>`<fieldset><legend>المحطة ${i+1}</legend>${[['q','السؤال',70],['a','الإجابة الصح',36],['b','إجابة غلط',36],['c','إجابة غلط كمان',36],['n','كلمة حلوة تظهر بعد الحل (اختياري)',90]].map(([k,l,x])=>`<label>${l}<input id="m${i}${k}" data-m="${i}${k}" maxlength="${x}" value="${esc(M[i][k])}" autocomplete="off"></label>`).join('')}${btn('idea','اقترح سؤال تاني','',i)}</fieldset>`).join('')}${ui.err?`<p role="alert"><b>${ui.err}</b></p>`:''}${btn('sready','محطاتي جاهزة','go')}</div>`}
+ const L=stages(),s=L[G().r];if(!s)return wait('بنحمّل المحطات…');const I=s.by!==me(),t=inp(I?me():ot())||[],opt=shuf(['a','b','c'],G().id+G().r),win=t.includes('a');
+ return map(L.length,G().r)+`<div class="card"><p class="muted">محطة من ${nm(s.by)}</p><h2>${esc(s.m.q)}</h2><div class="opts">${opt.map(k=>`<button data-a="try" data-v="${k}" class="${win&&k==='a'?'right':t.includes(k)?'wrong':''}" ${!I||win||t.includes(k)?'disabled':''}>${esc(s.m[k])}</button>`).join('')}</div>${win?`<p class="big say">${esc(s.m.n)||'ذكرى محفوظة!'}</p><p>النجوم: ${4-t.length} من 3</p>${btn('snext',G().r+1<L.length?'المحطة اللي بعدها':'الوصول','go',4-t.length)}`:t.length?wait('مش دي، لسه فيه فرصة.'):I?'':wait(`${nm(ot())} ${w(ot(),'بيفتكر','بتفتكر')}…`)}</div>`}
+function ending(){const s=G().sc,A=+(s[me().pid]||0),B=+(s[ot().pid]||0);let x;
+ if(G().game==='duel')return verdict();
+ if(G().game==='story'){const n=stages().length||1;return map(n,n)+`<div class="card"><h2>وصلتوا سوا</h2><p class="big num">${+G().stars} من ${n*3}</p><p>${G().stars>=n*2.4?'فاكرين كل حاجة. محطتكم الجاية لسه هتتكتب.':'فيه ذكريات محتاجة تتحكي تاني، ودي أحلى حجة لخروجة.'}</p></div>`}
+ if(G().game==='know'){const p=(A+B)*100/N;x=`<p class="big num">${p}%</p><p>${p>=80?'حافظين بعض صم.':p>=50?'عارفين بعض كويس، ولسه فيه مفاجآت.':'واضح إن فيه حكاوي كتير لسه ماتحكتش.'}</p>`}
+ else x=`<p class="big num">${A} : ${B}</p>`;
+ return`<div class="card"><h2>${A===B?'تعادل!':'الكسبان: '+nm(A>B?me():ot())}</h2>${x}</div>`}
+// حالة سرعة رد الفعل محلية على الجهاز
+let R={};function rx(){const k=key()+me().pid;if(R.k!==k){clearTimeout(R.to);R={k,s:'',t:[]}}return R}
+function pad(){const z=rx();if(z.s===''){z.s='wait';z.to=setTimeout(()=>{z.s='now';render();requestAnimationFrame(()=>z.t0=performance.now())},1200+Math.random()*2800)}
+ else{let ms=1000;if(z.s==='wait')clearTimeout(z.to);else ms=Math.min(1000,Math.max(1,Math.round(performance.now()-(z.t0||performance.now()))));z.t0=0;z.t.push(ms);z.s='';if(z.t.length===3)return give(z.t)}render()}
+const mm=()=>local?(me().mems||=range(3).map(i=>({q:IDEAS[i+(local.i?3:0)],a:'',b:'',c:'',n:''}))):mems;
+let html='',sc='',flipTo,shown='';
+function render(){let h;const act=G().game&&ot()&&G().order?.includes(me().pid)&&G().order.includes(ot().pid)&&!ui.edit;
+ try{h=act?handoff()+bar()+(G().end?ending()+`<div class="row">${btn('start','العبوها تاني','go',G().game)}${btn('quit','لعبة تانية','line')}</div>`:({quiz,know,cards,duel,story})[G().game]()+`<div class="row">${ui.q?btn('quit','أكيد، اقفل اللعبة','go')+btn('noq','كمّل','line'):btn('askq','اخرج من اللعبة','line')}</div>`):(local?handoff():'')+home()}
+ catch(e){console.error(e);h=home()}
+ const s=scene(act);if(s!==sc){sc=s;$('scene').innerHTML=s}$('scene').className=act?'small':'';
+ if(h!==html){const f=document.activeElement,id=f&&app.contains(f)&&f.id,v=id&&[f.value,f.selectionStart];html=h;app.innerHTML=h;const e=id&&$(id);if(e){e.value=v[0];e.focus({preventScroll:true});try{e.setSelectionRange(v[1],v[1])}catch{}}}
+ const scr=act?key()+G().end:'home';if(scr!==shown){shown=scr;ui.q=0;scrollTo(0,0)}
+ clearTimeout(auto);if(act&&!local&&here&&G().game==='quiz'&&!G().end&&inp(me())&&inp(ot())){const k=key();auto=setTimeout(()=>key()===k&&G().game==='quiz'&&A.qnext(),6000)}
+ clearTimeout(flipTo);if(act&&G().game==='duel'&&!G().end&&G().st===2&&G().f.length===2&&G().order[G().t]===me().pid)flipTo=setTimeout(()=>{const D=memD(),[a,b]=G().f;D[a]===D[b]?put({f:[],m:{...G().m,[D[a]]:G().t}}):put({f:[],t:1-G().t})},1100)}
+// ---------- الأفعال ----------
+const A={async copy(){try{await navigator.clipboard.writeText(inviteLink());ui.cp='اتنسخ!'}catch{ui.cp=inviteLink()}render()},iam(v){mine.av=+v;mine.name=NAME[mine.av];ui.edit=false;sync()},edit(){ui.edit=true;render()},
+two(){const o=1-mine.av;local={i:0,p:[{pid:'a',name:mine.name,av:mine.av},{pid:'b',name:NAME[o],av:o}],g:{v:0,game:null,s0:rid(),kp:0,tp:0,dp:0,wins:{}}};render()},
+exitlocal(){local=null;sync()},swap(){local.i=1-local.i;ui.err='';ui.verd='';render();scrollTo(0,0)},
+start:v=>start(v),askq(){ui.q=1;render()},noq(){ui.q=0;render()},quit(){ui.q=0;put({game:null,...(G().game==='know'?{kp:G().kp+(G().end?0:G().r+1)}:{})})},
+cat:v=>G().ph==='pick'&&put({cat:+v,ph:'go'}),
+qa(v){if(!inp(me()))give({a:+v,p:+v?0:500+Math.round(500*left()/SEC)})},
+qnext(){const sc={...G().sc};for(const p of[me(),ot()])sc[p.pid]=(sc[p.pid]||0)+(+inp(p)?.p||0);if(G().r+1<N)put({sc,r:G().r+1});else finish(sc,{qp:{...G().qp,[G().cat]:((G().qp||{})[G().cat]||0)+N}})},
+ans:v=>inp(me())==null&&give(+v),
+knext(){const o=G().order,s=o[G().r%2],gs=o[1-G().r%2],sc=inp(by(s))===inp(by(gs))?plus(G().sc,gs):G().sc;G().r+1<N?put({sc,r:G().r+1}):finish(sc,{kp:G().kp+N})},
+pick:v=>put({kind:v,ph:'card',sw:0}),chg:()=>put({sw:1,...bump()}),
+judge(v){const d=G().order[G().r%2],sc=+v?plus(G().sc,d):G().sc;G().r+1<N?put({sc,r:G().r+1,ph:'pick',...bump()}):finish(sc,bump())},
+xo(v){const b=[...G().b];if(b[v]!=='.'||G().order[G().t]!==me().pid)return;b[v]=G().t;put({b:b.join(''),t:1-G().t})},
+mem(v){if(G().f.length<2&&!G().f.includes(+v))put({f:[...G().f,+v]})},
+dnext(v){const sc=plus(G().sc,+v<0?null:G().order[+v]);G().st<2?put({sc,st:G().st+1,t:G().st===1?1:0}):finish(sc,{st:3})},
+verd:v=>give(v),verdown(){const v=$('verd').value.trim();v?(ui.verd='',give(v)):$('verd').focus()},
+idea(v){const M=mm(),i=IDEAS.indexOf(M[v].q);M[v].q=IDEAS[(i+1)%IDEAS.length];$('m'+v+'q').value=M[v].q;save()},
+sready(){const m=mm().filter(ok4);if(!m.length){ui.err='كمّل محطة واحدة على الأقل: السؤال والتلات إجابات.';return render()}ui.err='';me().m=m.map(x=>({...x}));give(1)},
+sedit(){give(0)},sgo:()=>put({st:1,r:0}),
+try(v){const t=inp(me())||[];if(!t.includes(v))give([...t,v])},
+snext(v){const n=stages().length,stars=G().stars+ +v;G().r+1<n?put({stars,r:G().r+1}):put({stars,end:true})}};
+const bump=()=>G().kind==='t'?{tp:G().tp+1}:{dp:G().dp+1};
+document.addEventListener('pointerdown',e=>{if(e.target.closest('[data-a=pad]')){e.preventDefault();pad()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(a==='pad'){if(e.detail===0)pad();return}A[a](b.dataset.v)});
+document.addEventListener('input',e=>{const t=e.target,m=t.dataset.m;if(m){mm()[m[0]][m[1]]=t.value;save()}else if(t.id==='verd')ui.verd=t.value});
+document.addEventListener('keydown',e=>{if(e.key==='Enter')({verd:A.verdown})[e.target.id]?.()});
+// ---------- الربط ----------
+function peers(ps){const c=ps.filter(p=>p.kind==='viewer'&&!p.sameTab&&p.presence.p&&typeof p.presence.p.pid==='string'&&p.presence.p.pid!==mine.pid);
+ const x=c.find(p=>p.presence.p.pid===(other||last)?.pid)||c.sort((a,b)=>a.peer<b.peer?-1:1)[0];
+ here=!!x;if(x){other={...x.presence.p,av:+x.presence.p.av===1?1:0};last={pid:other.pid,name:String(other.name).slice(0,16)};
+  const o=x.presence.g;if(o&&Number.isFinite(o.v)&&(o.v>g.v||o.v===g.v&&other.pid<mine.pid&&JSON.stringify(o)!==JSON.stringify(g)))g=JSON.parse(JSON.stringify(o)),room.presence({g}).catch(()=>{});save()}
+ render()}
+const dead=()=>{net='off';here=false;render()};
+render();
+(async()=>{const r=await window.claude?.use?.('room');if(!r)return dead();room=r;r.onConnection(c=>{if(c)net='on';else if(net==='on')net='wait';render()},dead);r.onPeers(c=>peers(c.peers),dead);sync()})().catch(dead);
+}</script></body></html>
