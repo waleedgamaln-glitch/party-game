@@ -38,5 +38,8 @@ window.claude={use:async k=>k!=='room'?null:{
 if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector('link[rel=manifest]')?.remove();
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.installEvt=e;tellC()});
 addEventListener('appinstalled',()=>{window.installEvt=null;tellC()});
-navigator.serviceWorker?.register('sw.js').catch(()=>{});
+// أي تحديث ينزل لوحده أول ما اللعبة تتفتح أو ترجع للشاشة، من غير ما يقطع لعبة شغالة
+if(navigator.serviceWorker){const had=!!navigator.serviceWorker.controller;let fresh=false;const go=()=>{if(fresh&&!document.querySelector('.bar'))location.reload()};
+navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){r.update().catch(()=>{});go()}})).catch(()=>{});
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){fresh=true;go()}})}
 }
