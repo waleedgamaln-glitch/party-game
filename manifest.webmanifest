@@ -12,19 +12,19 @@
  "theme_color": "#1a0833",
  "icons": [
   {
-   "src": "couple-192.png",
+   "src": "duo-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "couple-512.png",
+   "src": "duo-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "couple-maskable.png",
+   "src": "duo-maskable.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
