@@ -14,8 +14,8 @@ const tellC=()=>C.forEach(f=>f(up));
 const msg=t=>{if(window.linkMsg!==t){window.linkMsg=t;tellC()}};
 const send=()=>{for(const c of conns)if(c.open)try{c.send(mine)}catch{}};
 function wire(c){conns.add(c);const gone=()=>{conns.delete(c)};
- c.on('open',()=>{try{c.send(mine)}catch{}});
- c.on('data',d=>{if(!d||typeof d!=='object'||!d.p||typeof d.p.pid!=='string')return;seen=Date.now();const s=JSON.stringify(d);if(!remote||s!==JSON.stringify(remote)){remote=d;tellP()}});
+ c.on('open',()=>{try{c.send(mine);c.send({arc:window.partyArchive?.()||[]})}catch{}});
+ c.on('data',d=>{if(d&&d.arc){window.onPartyArchive?.(d.arc);return}if(!d||typeof d!=='object'||!d.p||typeof d.p.pid!=='string')return;seen=Date.now();const s=JSON.stringify(d);if(!remote||s!==JSON.stringify(remote)){remote=d;tellP()}});
  c.on('close',gone);c.on('error',gone)}
 function join(){if(peer)peer.destroy();for(const c of conns)c.close();conns.clear();
  const p=peer=new Peer(id(role),window.PEER_OPTS||{});
