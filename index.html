@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>بارتي وليد ومريومة</title>
-<meta name="robots" content="noindex"><link rel="icon" href="maryouma-face.webp"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a0833"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بارتي"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;--water:#1a0833;--on:#fff;--card:#34145f;--ink:#fff;--soft:#54298c;--hot:#ffe14a;--hoton:#22093f;--ok:#3df0c0;--line:#8a5cc9}
@@ -286,7 +286,7 @@ function home(){
  if(ok){const W=G().wins||{},a=W[me().pid]||0,b=W[o.pid]||0;top=`<div class="home"><h1>${nm(me())} و${nm(o)}</h1><p>${a+b&&o.av!==me().av?`الفوز لحد دلوقتي: ${nm(me())} ${+a}، ${nm(o)} ${+b}.`:o.av===me().av?'انتوا الاتنين اخترتوا نفس الشخصية. حد فيكم يدوس بدّل الشخصية.':'الاتنين هنا. اختاروا لعبة وهتفتح عندكم انتوا الاتنين.'}</p></div>`}
  else top=`<div class="home"><h1>أهلًا ${nm(mine)}</h1><p role="status">${window.linkMsg||(net==='on'?`مستنيين ${nm(null)}. اللعبة هتفتح لوحدها أول ما ${w({av:1-mine.av},'يدخل','تدخل')}.`:'بنوصّل الموبايلين…')}</p></div>
  <div class="card"><h2>عشان تلعبوا من موبايلين</h2><p>ابعت اللينك ده لـ${nm(null)}، وافتحوه في نفس الوقت. مش محتاج حساب ولا تسجيل.</p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('يلا نلعب! '+inviteLink())}">ابعت اللينك على واتساب</a>${btn('copy',ui.cp||'انسخ اللينك')}${btn('two','العبوا على موبايل واحد دلوقتي','')}</div>`;
- return top+`<div class="games">${NAMES.map((n,i)=>`<button data-a="start" data-v="${n[0]}" ${ok?'':'disabled'}><svg viewBox="0 0 170 84" aria-hidden="true">${ART[i]}</svg><span class="big">${n[1]}</span><span>${n[2]}</span></button>`).join('')}</div><div class="row">${local?btn('exitlocal','رجوع للعب من موبايلين','line'):btn('edit','بدّل الشخصية','line')}</div>`}
+ return top+`<div class="games">${NAMES.map((n,i)=>`<button data-a="start" data-v="${n[0]}" ${ok?'':'disabled'}><svg viewBox="0 0 170 84" aria-hidden="true">${ART[i]}</svg><span class="big">${n[1]}</span><span>${n[2]}</span></button>`).join('')}</div><div class="row">${local?btn('exitlocal','رجوع للعب من موبايلين','line'):btn('edit','بدّل الشخصية','line')}${window.installEvt?btn('install','ثبّت اللعبة على الموبايل','go'):''}</div>`}
 const handoff=()=>local?`<div class="row">${btn('swap',`الموبايل مع ${nm(me())}. سلّمه لـ${nm(ot())}`,'line')}</div>`:'';
 function bar(){const s=G().sc||{};return`<div class="bar"><div class="who">${fsvg(me().av)}<span>${nm(me())}</span></div><span class="big">${+(s[me().pid]||0)} : ${+(s[ot().pid]||0)}</span><div class="who ${local||here?'':'off'}">${fsvg(ot().av)}<span>${nm(ot())}</span></div></div>${!local&&!here?wait(`${nm(ot())} مش على الخط دلوقتي. اللعبة محفوظة ومستنية.`):''}`}
 const steps=(n,r)=>`<div class="steps" role="img" aria-label="الجولة ${r+1} من ${n}">${range(n).map(i=>`<i class="${i<=r?'on':''}"></i>`).join('')}</div>`;
@@ -350,7 +350,7 @@ function render(){let h;const act=G().game&&ot()&&G().order?.includes(me().pid)&
  clearTimeout(auto);if(act&&!local&&here&&G().game==='quiz'&&!G().end&&inp(me())&&inp(ot())){const k=key();auto=setTimeout(()=>key()===k&&G().game==='quiz'&&A.qnext(),6000)}
  clearTimeout(flipTo);if(act&&G().game==='duel'&&!G().end&&G().st===2&&G().f.length===2&&G().order[G().t]===me().pid)flipTo=setTimeout(()=>{const D=memD(),[a,b]=G().f;D[a]===D[b]?put({f:[],m:{...G().m,[D[a]]:G().t}}):put({f:[],t:1-G().t})},1100)}
 // ---------- الأفعال ----------
-const A={async copy(){try{await navigator.clipboard.writeText(inviteLink());ui.cp='اتنسخ!'}catch{ui.cp=inviteLink()}render()},iam(v){mine.av=+v;mine.name=NAME[mine.av];ui.edit=false;sync()},edit(){ui.edit=true;render()},
+const A={async install(){const e=window.installEvt;window.installEvt=null;render();await e?.prompt()},async copy(){try{await navigator.clipboard.writeText(inviteLink());ui.cp='اتنسخ!'}catch{ui.cp=inviteLink()}render()},iam(v){mine.av=+v;mine.name=NAME[mine.av];ui.edit=false;sync()},edit(){ui.edit=true;render()},
 two(){const o=1-mine.av;local={i:0,p:[{pid:'a',name:mine.name,av:mine.av},{pid:'b',name:NAME[o],av:o}],g:{v:0,game:null,s0:rid(),kp:0,tp:0,dp:0,wins:{}}};render()},
 exitlocal(){local=null;sync()},swap(){local.i=1-local.i;ui.err='';ui.verd='';render();scrollTo(0,0)},
 start:v=>start(v),askq(){ui.q=1;render()},noq(){ui.q=0;render()},quit(){ui.q=0;put({game:null,...(G().game==='know'?{kp:G().kp+(G().end?0:G().r+1)}:{})})},

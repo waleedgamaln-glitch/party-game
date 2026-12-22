@@ -34,4 +34,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 window.claude={use:async k=>k!=='room'?null:{
  async presence(o){Object.assign(mine,JSON.parse(JSON.stringify(o)));const r=mine.p?.av===1?1:0;if(mine.p&&r!==role){role=r;remote=null;join();timer||=setInterval(tick,3000)}send()},
  onPeers(f){P.push(f)},onConnection(f){C.push(f);setTimeout(()=>f(up),0)}}};
+// التثبيت كتطبيق. الآيفون بيحفظ اللينك الحالي بكود الغرفة لما مايكونش فيه manifest.
+if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector('link[rel=manifest]')?.remove();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.installEvt=e;tellC()});
+addEventListener('appinstalled',()=>{window.installEvt=null;tellC()});
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }
