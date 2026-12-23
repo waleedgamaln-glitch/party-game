@@ -56,7 +56,7 @@ let n=0;function tick(){n++;if(role===null)return;
  else{send();if(n%2===0){for(const c of conns)if(!c.open&&Date.now()-c.t0>15000){conns.delete(c);c.close();if(!remote&&Date.now()-missAt>15000)why('net')}dial()}}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 window.claude={use:async k=>k!=='room'?null:{
- async presence(o){Object.assign(mine,JSON.parse(JSON.stringify(o)));const r=mine.p?.av===1?1:0;if(mine.p&&r!==role){role=r;remote=null;join();pairOff();pairOn();timer||=setInterval(tick,3000)}send()},
+ async presence(o){Object.assign(mine,JSON.parse(JSON.stringify(o)));const r=mine.p?.av===1?1:0;if(mine.p&&r!==role){role=r;const was=remote;remote=null;join();pairOff();pairOn();if(was)setTimeout(tellP,0);timer||=setInterval(tick,3000)}send()},
  onPeers(f){P.push(f)},onConnection(f){C.push(f);setTimeout(()=>f(up),0)}}};
 // التثبيت كتطبيق. الآيفون بيحفظ اللينك الحالي بكود الغرفة لما مايكونش فيه manifest.
 if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector('link[rel=manifest]')?.remove();
