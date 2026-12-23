@@ -255,6 +255,7 @@ let g=saved.g||{v:0,game:null,s0:rid(),kp:0,tp:0,dp:0,wins:{}};
 let mems=saved.mems||range(3).map(i=>({q:IDEAS[i],a:'',b:'',c:'',n:''}));
 let last=saved.last||null; // آخر شريك
 let other=null,here=false,room=null,net='wait',local=null;
+if(window.inviteAs&&(window.inviteAs.fresh||!mine.name)){mine.av=window.inviteAs.av;mine.name=['وليد','مريومة'][mine.av]}
 const ui={edit:!mine.name};
 const me=()=>local?local.p[local.i]:mine;
 const ot=()=>local?local.p[1-local.i]:other;
@@ -314,7 +315,7 @@ function hostSay(){const g=G(),a=inp(me()),b=inp(ot()),p=l=>l[(+g.r||0)%l.length
  return g.st?'احكولي أكتر، الحَكَم بيحب الذكريات.':'اكتبوا أحلى ذكرياتكم، والسر في بير.'}
 const host=()=>`<div class="host"><img src="cat-face.webp" width="64" height="64" alt="الحَكَم"><p role="status">${hostSay()}</p></div>`;
 const profile=()=>`<div class="card"><h2>مين ماسك الموبايل؟</h2><div class="avs">${NAME.map((n,i)=>btn('iam',port(i)+`<span class="big">أنا ${n}</span>`,'',i)).join('')}</div></div>`;
-const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 16</p>';
+const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 17</p>';
 function home(){
  if(ui.log&&!ui.edit)return ui.log==='t'||me().av!==0?tasksView():ui.log==='q'?statView():logView();
  if(ui.edit)return`<div class="home"><h1>على قلب واحد</h1><p>ست ألعاب ليكم انتوا الاتنين، تكتشفوا بيها قلوبكم قريبة قد إيه.</p></div>${profile()}${VER}`;

@@ -3,13 +3,16 @@
 const store='boat-room';
 // كود الغرفة 10 أرقام سهل يتكتب. الأكواد القديمة الطويلة بتتحول لنفس الرقم عند الاتنين
 const short=c=>{if(!c||/^\d{10}$/.test(c))return c;const h=s=>{for(const x of c)s=Math.imul(s^x.charCodeAt(0),16777619)>>>0;return String(s%1e5).padStart(5,'0')};return h(2166136261)+h(40389)};
-let code=/^[a-z0-9]{10,40}$/.test(location.hash.slice(1))?location.hash.slice(1):'';
+// لينك الدعوة: كود الغرفة وبعده شخصية اللي هيفتحه، فيدخل على طول
+const inv=location.hash.slice(1).match(/^([a-z0-9]{10,40})(?:-([01]))?$/);let code=inv?inv[1]:'',had='';
+try{had=short(localStorage.getItem(store)||'')}catch{}
 try{code||=localStorage.getItem(store)||''}catch{}
 code=short(code)||[...crypto.getRandomValues(new Uint32Array(10))].map(b=>b%10).join('');
+if(inv?.[2])window.inviteAs={av:+inv[2],fresh:had!==code};
 try{localStorage.setItem(store,code)}catch{}
 history.replaceState(null,'','#'+code);
 addEventListener('hashchange',()=>location.reload());
-window.inviteLink=()=>location.href.split('#')[0]+'#'+code;
+window.inviteLink=()=>location.href.split(/[?#]/)[0]+'#'+code+(role===null?'':'-'+(1-role));
 const mine={},P=[],C=[];let peer=null,role=null,remote=null,seen=0,conns=new Set(),up=false,timer,missAt=0;
 const why=t=>{if(window.linkWhy!==t){window.linkWhy=t;tellC()}};
 const id=r=>'wmparty-'+code+'-'+(r?'m':'w');
