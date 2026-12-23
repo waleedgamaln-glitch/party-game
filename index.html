@@ -48,6 +48,7 @@ h3{font-size:22px;margin-top:20px;color:var(--hot)}h3 small{color:var(--ink)}h3+
 @keyframes vsin{from{transform:scale(.3);opacity:0}}@media(prefers-reduced-motion:reduce){.vs>div{animation:none}}
 .an{margin-top:4px;opacity:1;color:#8df3ff}
 .ver{display:flex;align-items:center;gap:10px;font-size:14px}.ver img{border-radius:11px}
+.code{font:700 32px/1.3 'Readex Pro',Tahoma,sans-serif;letter-spacing:2px;text-align:center;background:#1a0833;border-radius:16px;padding:12px;color:var(--hot);user-select:all}
 .rate{display:flex;align-items:center;gap:10px;min-height:48px}.rate span{flex:1}.rate button{flex:none;min-height:44px;padding:8px 18px}.st-keep summary{color:var(--ok)}.st-fix summary{color:var(--hot)}.st-del summary{color:#ff8a9d}
 .steps{display:flex;gap:5px}.steps i{flex:1;height:7px;border-radius:4px;background:#ffffff40}.steps i.on{background:#fff}
 .xo,.mem{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,340px);margin:auto}
@@ -313,14 +314,14 @@ function hostSay(){const g=G(),a=inp(me()),b=inp(ot()),p=l=>l[(+g.r||0)%l.length
  return g.st?'احكولي أكتر، الحَكَم بيحب الذكريات.':'اكتبوا أحلى ذكرياتكم، والسر في بير.'}
 const host=()=>`<div class="host"><img src="cat-face.webp" width="64" height="64" alt="الحَكَم"><p role="status">${hostSay()}</p></div>`;
 const profile=()=>`<div class="card"><h2>مين ماسك الموبايل؟</h2><div class="avs">${NAME.map((n,i)=>btn('iam',port(i)+`<span class="big">أنا ${n}</span>`,'',i)).join('')}</div></div>`;
-const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 14</p>';
+const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 15</p>';
 function home(){
  if(ui.log&&!ui.edit)return ui.log==='t'||me().av!==0?tasksView():ui.log==='q'?statView():logView();
  if(ui.edit)return`<div class="home"><h1>على قلب واحد</h1><p>ست ألعاب ليكم انتوا الاتنين، تكتشفوا بيها قلوبكم قريبة قد إيه.</p></div>${profile()}${VER}`;
  const o=ot(),ok=o&&(local||here);let top;
  if(ok){const W=G().wins||{},a=W[me().pid]||0,b=W[o.pid]||0;top=`<div class="home"><h1>${nm(me())} و${nm(o)}</h1><p>${a+b&&o.av!==me().av?`الفوز لحد دلوقتي: ${nm(me())} ${+a}، ${nm(o)} ${+b}.`:o.av===me().av?'انتوا الاتنين اخترتوا نفس الشخصية. حد فيكم يدوس بدّل الشخصية.':'الاتنين هنا. اختاروا لعبة وهتفتح عندكم انتوا الاتنين.'}</p></div>`}
  else top=`<div class="home"><h1>أهلًا ${nm(mine)}</h1><p role="status">${window.linkMsg||(net==='on'?`مستنيين ${nm(null)}. اللعبة هتفتح لوحدها أول ما ${w({av:1-mine.av},'يدخل','تدخل')}.`:'بنوصّل الموبايلين…')}</p></div>
- <div class="card"><h2>عشان تلعبوا من موبايلين</h2><p>ابعت اللينك ده لـ${nm(null)}، وافتحوه في نفس الوقت. مش محتاج حساب ولا تسجيل.</p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('يلا نلعب «على قلب واحد»! '+inviteLink())}">ابعت اللينك على واتساب</a>${btn('copy',ui.cp||'انسخ اللينك')}${btn('two','العبوا على موبايل واحد دلوقتي','')}</div>`;
+ <div class="card"><h2>عشان تلعبوا من موبايلين</h2>${window.linkWhy==='net'?`<p role="alert"><b>${nm(null)} على نفس الكود، بس الشبكة مانعة الربط. جرّبوا انتوا الاتنين واي فاي، أو شغّلوا باقة الموبايل عند واحد فيكم.</b></p>`:''}<p>لازم نفس الكود يبقى مكتوب عند الاتنين، واللعبة مفتوحة في نفس الوقت.</p><p class="code" dir="ltr" aria-label="كود الغرفة">${(window.roomCode?.()||'').replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')}</p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('يلا نلعب «على قلب واحد»! '+inviteLink())}">ابعت اللينك على واتساب</a>${btn('copy',ui.cp||'انسخ اللينك')}<label>الكود عند ${nm(null)} مختلف؟ اكتبه هنا<input id="room" dir="ltr" inputmode="numeric" autocomplete="off" maxlength="16" value="${esc(ui.room)}" placeholder="10 أرقام"></label>${ui.re?`<p role="alert"><b>${ui.re}</b></p>`:''}${btn('room','ادخل على الكود ده','go')}${btn('two','العبوا على موبايل واحد دلوقتي','')}</div>`;
  return top+`<div class="games">${NAMES.map((n,i)=>`<button data-a="start" data-v="${n[0]}" ${ok?'':'disabled'}><svg viewBox="0 0 170 84" aria-hidden="true">${ART[i]}</svg><span class="big">${n[1]}</span><span>${n[2]}</span></button>`).join('')}</div><p class="muted">إجابات الألعاب بتتحفظ في الأرشيف.</p>${VER}<div class="row">${local?btn('exitlocal','رجوع للعب من موبايلين','line'):btn('edit','بدّل الشخصية','line')}${btn('log',`الواجبات${tasks.some(t=>!t.del&&!t.done)?` (${tasks.filter(t=>!t.del&&!t.done).length})`:''}`,'line','t')}${me().av===0?btn('log','الأرشيف','line','a'):''}${window.installEvt?btn('install','ثبّت اللعبة على الموبايل','go'):''}</div>`}
 const handoff=()=>local?`<div class="row">${btn('swap',`الموبايل مع ${nm(me())}. سلّمه لـ${nm(ot())}`,'line')}</div>`:'';
 function bar(){const s=G().sc||{};return`<div class="bar"><div class="who">${fsvg(me().av)}<span>${nm(me())}</span></div><span class="big">${+(s[me().pid]||0)} : ${+(s[ot().pid]||0)}</span><div class="who ${local||here?'':'off'}">${fsvg(ot().av)}<span>${nm(ot())}</span></div></div>${!local&&!here?wait(`${nm(ot())} مش على الخط دلوقتي. اللعبة محفوظة ومستنية.`):''}`}
@@ -506,7 +507,7 @@ function render(){let h;const act=G().game&&ot()&&G().order?.includes(me().pid)&
  clearTimeout(auto);if(act&&!local&&here&&G().game==='quiz'&&!G().end&&inp(me())&&inp(ot())){const k=key();auto=setTimeout(()=>key()===k&&G().game==='quiz'&&A.qnext(),6000)}
  clearTimeout(flipTo);if(act&&G().game==='duel'&&!G().end&&G().st===2&&G().f.length===2&&G().order[G().t]===me().pid)flipTo=setTimeout(()=>{const D=memD(),[a,b]=G().f;D[a]===D[b]?put({f:[],m:{...G().m,[D[a]]:G().t}}):put({f:[],t:1-G().t})},1100)}
 // ---------- الأفعال ----------
-const A={fete(){party(1)},log(v){ui.log=v;ui.find='';ui.open=null;render()},back(){ui.log=0;ui.rpt=0;ui.rp='';render()},
+const A={room(){const v=ui.room||'';if(!window.joinRoom?.(v))ui.re='الكود لازم يبقى 10 أرقام.';else{ui.re='';ui.room=''}render()},fete(){party(1)},log(v){ui.log=v;ui.find='';ui.open=null;render()},back(){ui.log=0;ui.rpt=0;ui.rp='';render()},
 tadd(v){const x=$('task').value.trim();if(!x)return $('task').focus();ui.task=$('task').value='';addTask(x,+v)},
 tdone(v){const t=tasks.find(t=>t.id===v);mergeTasks([{...t,done:!t.done,u:Date.now()}]);sync()},tdel(v){const t=tasks.find(t=>t.id===v);mergeTasks([{...t,del:true,u:Date.now()}]);sync()},
 async report(){try{await navigator.clipboard.writeText(report());ui.rp='اتنسخ!'}catch{ui.rpt=1}render()},
@@ -535,9 +536,9 @@ snext(v){const n=stages().length,stars=G().stars+ +v;G().r+1<n?put({stars,r:G().
 const bump=()=>G().kind==='t'?{tp:G().tp+1}:{dp:G().dp+1};
 document.addEventListener('pointerdown',e=>{if(e.target.closest('[data-a=pad]')){e.preventDefault();pad()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(a==='pad'){if(e.detail===0)pad();return}A[a](b.dataset.v)});
-document.addEventListener('input',e=>{const t=e.target,m=t.dataset.m;if(m){mm()[m[0]][m[1]]=t.value;save()}else if(t.id==='find'){ui.find=t.value;render()}else if(t.id==='task')ui.task=t.value;else if(t.id==='deep'){draft();ui.deep=t.value}else if(t.id==='note')ui.note=t.value;else if(t.id==='verd')ui.verd=t.value});
+document.addEventListener('input',e=>{const t=e.target,m=t.dataset.m;if(m){mm()[m[0]][m[1]]=t.value;save()}else if(t.id==='find'){ui.find=t.value;render()}else if(t.id==='task')ui.task=t.value;else if(t.id==='room')ui.room=t.value;else if(t.id==='deep'){draft();ui.deep=t.value}else if(t.id==='note')ui.note=t.value;else if(t.id==='verd')ui.verd=t.value});
 document.addEventListener('click',e=>{const d=e.target.closest('summary')?.parentNode;if(d?.dataset.d&&!ui.find)setTimeout(()=>{ui.open=new Set([...document.querySelectorAll('.day[open]')].map(x=>x.dataset.d));html=''},0)});
-document.addEventListener('keydown',e=>{if(e.key==='Enter')({verd:A.verdown,deep:A.deepgo})[e.target.id]?.()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter')({room:A.room,verd:A.verdown,deep:A.deepgo})[e.target.id]?.()});
 // ---------- الربط ----------
 function peers(ps){const c=ps.filter(p=>p.kind==='viewer'&&!p.sameTab&&p.presence.p&&typeof p.presence.p.pid==='string'&&p.presence.p.pid!==mine.pid);
  const x=c.find(p=>p.presence.p.pid===(other||last)?.pid)||c.sort((a,b)=>a.peer<b.peer?-1:1)[0];
