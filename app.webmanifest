@@ -1,5 +1,5 @@
 {
- "id": "./?app=heart",
+ "id": "./?app=us",
  "name": "على قلب واحد",
  "short_name": "قلب واحد",
  "lang": "ar",
@@ -12,19 +12,25 @@
  "theme_color": "#1a0833",
  "icons": [
   {
-   "src": "duo-192.png",
+   "src": "us-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "duo-512.png",
+   "src": "us-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "duo-maskable.png",
+   "src": "us-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "us-maskable.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
