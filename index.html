@@ -300,14 +300,14 @@ const ART=[`<circle cx="85" cy="44" r="40" fill="#22093f"/><path d="M85 44V4a40 
 `<path d="M58 6h54v24q0 24-27 26-27-2-27-26z" fill="#c4541c"/><path d="M58 14H42q0 24 20 26m50-26h16q0 24-20 26" fill="none" stroke="#c4541c" stroke-width="6"/><path d="M80 54h10v12h14v10H66V66h14z" fill="#83300c"/><path d="M68 12v16q0 12 8 18" stroke="#ffc6a1" stroke-width="5" fill="none" stroke-linecap="round"/>`,
 `<path d="M8 70q26-30 54-14t46-14 50-24" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="2 13" stroke-linecap="round"/><g transform="translate(4 38) scale(.5)">${SYM[0]}</g><g transform="translate(72 24) scale(.45)">${SYM[4]}</g><path d="M146 40V4l20 9-20 9" fill="#d42a50" stroke="#83300c" stroke-width="3"/>`];
 ART.push(`<g transform="translate(2 22)">${face(0)}</g><g transform="translate(106 22)">${face(1)}</g><path d="M85 66C40 40 58 12 85 32c27-20 45 8 0 34z" fill="#ff3b5f"/><path d="M74 40h22M74 49h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`);
-const NAMES=[['quiz','بارتي المعلومات','اختاروا موضوع وجاوبوا بسرعة، الأسرع نقطه أكتر'],['know','مين يعرف التاني؟','10 أسئلة، خمّن اختيار التاني'],['cards','صراحة ولا تحدي','كروت بالدور، والتاني يحكم'],['duel','المنافسة','XO وسرعة وذاكرة، والكسبان يحكم'],['story','رحلتنا','محطات من ذكرياتكم انتوا'],['deep','قلبي عارفك','اكتبوا الإجابة انتوا الاتنين، ونشوف مطابقة ولا لأ. من الأكل لحد أسرار القلب']];
+const NAMES=[['quiz','بارتي المعلومات','10 أسئلة في الموضوع اللي تختاروه، وكل إجابة صح بنقطة'],['know','مين يعرف التاني؟','10 أسئلة، خمّن اختيار التاني'],['cards','صراحة ولا تحدي','كروت بالدور، والتاني يحكم'],['duel','المنافسة','XO وسرعة وذاكرة، والكسبان يحكم'],['story','رحلتنا','محطات من ذكرياتكم انتوا'],['deep','قلبي عارفك','اكتبوا الإجابة انتوا الاتنين، ونشوف مطابقة ولا لأ. من الأكل لحد أسرار القلب']];
 const btn=(a,t,c='',v='',d=0)=>`<button class="${c}" data-a="${a}" data-v="${esc(v)}" ${d?'disabled':''}>${t}</button>`;
 const wait=t=>`<p class="muted" role="status">${t}</p>`;
 const nm=p=>esc(p?p.name:NAME[1-mine.av]);
 // ---------- الشاشات ----------
 function hostSay(){const g=G(),a=inp(me()),b=inp(ot()),p=l=>l[(+g.r||0)%l.length],s=g.sc||{},A=s[me().pid]||0,B=s[ot().pid]||0;
  if(g.end)return g.game==='story'?'رحلة تستاهل جايزة. تصفيق ليكم انتوا الاتنين!':A===B?'تعادل! بقرار الحَكَم، انتوا الاتنين كسبانين.':`بقرار الحَكَم: ${nm(A>B?me():ot())} ${w(A>B?me():ot(),'بطل','بطلة')} الليلة!`;
- if(g.game==='quiz'){if(g.ph==='pick')return'أهلًا بيكم في البارتي! اختاروا الموضوع والحُكم عليّا.';if(a&&b)return a.p&&b.p?'الاتنين صح! بس السرعة هي اللي بتحسم.':a.p||b.p?`${nm(a.p?me():ot())} ${w(a.p?me():ot(),'خطف','خطفت')} السؤال! تصفيق.`:'ولا إجابة صح؟ هعتبر نفسي ماشوفتش حاجة.';return g.r===N-1?'آخر سؤال! كله لسه ممكن.':p(['ركّزوا، السؤال ده فيه لعب.','الإيد على الزرار!','السرعة بتفرق يا نجوم.','هدوء في الاستوديو من فضلكم.'])}
+ if(g.game==='quiz'){if(g.ph==='pick')return'أهلًا بيكم في البارتي! اختاروا الموضوع والحُكم عليّا.';if(a&&b)return a.p&&b.p?'الاتنين صح! نقطة لكل واحد، ومحدش سايب التاني.':a.p||b.p?`${nm(a.p?me():ot())} ${w(a.p?me():ot(),'خطف','خطفت')} السؤال! تصفيق.`:'ولا إجابة صح؟ هعتبر نفسي ماشوفتش حاجة.';return g.r===N-1?'آخر سؤال! كله لسه ممكن.':p(['ركّزوا، السؤال ده فيه لعب.','الإيد على الزرار!','السرعة بتفرق يا نجوم.','هدوء في الاستوديو من فضلكم.'])}
  if(g.game==='know')return a!=null&&b!=null?a===b?p(['ده حب ده ولا تجسس؟','حافظين بعض! الحَكَم منبهر.','إجابة نموذجية، برافو.']):p(['يا خبر! فيه قعدة عتاب الليلة.','الحَكَم محتاج يراجع العلاقة دي.','قريبة! بس لأ.']):'من غير غش، كل واحد عينه في موبايله.';
  if(g.game==='deep'){const v=deepV();return v!=null?[p(['الحَكَم شايف إن فيه جلسة تعارف مطلوبة.','مش مطابقة! بس دلوقتي بقيتوا عارفين.']),'قريبة! الحَكَم بيديها نقطة تشجيع.',p(['نفس الإجابة! ده اسمه توارد قلوب.','مطابقة! الحَكَم بيمسح دمعته.'])][v]:a!=null&&b!=null?'الإجابتين قدامنا، والكلمة لصاحب السؤال.':'اكتبوا من قلبكم، ومحدش يقول للتاني.'}
  if(g.game==='cards')return g.ph==='pick'?p(['صراحة ولا تحدي؟ الشجاع يختار بسرعة.','الكروت سخنت، مين جاهز؟']):'أنا شاهد على كل حاجة، ومفيش هروب.';
@@ -315,7 +315,7 @@ function hostSay(){const g=G(),a=inp(me()),b=inp(ot()),p=l=>l[(+g.r||0)%l.length
  return g.st?'احكولي أكتر، الحَكَم بيحب الذكريات.':'اكتبوا أحلى ذكرياتكم، والسر في بير.'}
 const host=()=>`<div class="host"><img src="cat-face.webp" width="64" height="64" alt="الحَكَم"><p role="status">${hostSay()}</p></div>`;
 const profile=()=>`<div class="card"><h2>مين ماسك الموبايل؟</h2><div class="avs">${NAME.map((n,i)=>btn('iam',port(i)+`<span class="big">أنا ${n}</span>`,'',i)).join('')}</div></div>`;
-const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 18</p>';
+const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 19</p>';
 function home(){
  if(ui.log&&!ui.edit)return ui.log==='t'||me().av!==0?tasksView():ui.log==='q'?statView():logView();
  if(ui.edit)return`<div class="home"><h1>على قلب واحد</h1><p>ست ألعاب ليكم انتوا الاتنين، تكتشفوا بيها قلوبكم قريبة قد إيه.</p></div>${profile()}${VER}`;
@@ -354,7 +354,7 @@ const quizQ=()=>{const c=QUIZ[G().cat],p=((G().qp||{})[G().cat]||0)+G().r;return
 let Q={},auto;const left=()=>Math.max(0,SEC-(performance.now()-Q.t0)/1000);
 function quiz(){if(G().ph==='pick')return`<div class="card"><h2>هتتسابقوا في إيه؟</h2><p class="muted">أول واحد يختار، يبدأ عند الاتنين. 10 أسئلة، و${SEC} ثانية لكل سؤال.</p><div class="cats">${QUIZ.map((c,i)=>btn('cat',c.n,i===6?'go':'',i)).join('')}</div></div>`;
  const q=quizQ(),a=inp(me()),b=inp(ot()),done=a&&b,k=key()+me().pid;if(!a&&Q.k!==k)Q={k,t0:performance.now()};
- const pts=(p,v)=>`<p>${nm(p)}: ${+v.p?`صح، ${+v.p} نقطة`:v.a<0?'الوقت خلص':'غلط'}</p>`;
+ const pts=(p,v)=>`<p>${nm(p)}: ${+v.p?'صح، نقطة':v.a<0?'الوقت خلص':'غلط'}</p>`;
  return steps(N,G().r)+`<div class="card"><p class="muted">${QUIZ[G().cat].n}، سؤال ${G().r+1} من ${N}</p>${a?'':`<div class="time"><span id="sec"></span><div><i id="tb"></i></div></div>`}<h2>${q.q}</h2><div class="opts quiz ${done?'done':''}">${shuf(range(4),G().id+G().r).map(i=>`<button data-a="qa" data-v="${i}" aria-pressed="${!!a&&a.a===i}" class="${done&&!i?'right':''}" ${a?'disabled':''}>${q.o[i]}</button>`).join('')}</div>${done?pts(me(),a)+pts(ot(),b)+btn('qnext',G().r+1<N?'السؤال اللي بعده':'النتيجة','go'):a?wait(`إجابتك اتسجلت. مستنيين ${nm(ot())}.`):''}</div>`}
 setInterval(()=>{const e=$('sec');if(!e)return;const l=left();e.textContent=Math.ceil(l);$('tb').style.width=l/SEC*100+'%';if(l<=0)give({a:-1,p:0})},100);
 const deck=()=>{const T=G().kind==='t',a=T?TRUTH:DARE;return a[shuf(range(a.length),G().s0+G().kind)[(T?G().tp:G().dp)%a.length]]};
@@ -441,6 +441,7 @@ const line=e=>({quiz:()=>`${esc(e.q)}<small>${[0,1].map(i=>`${NAME[i]}: ${e.ok[i
  mem:()=>`${esc(e.q)}<small>${esc(e.a)}${e.n?'، «'+esc(e.n)+'»':''}</small>`,
  verd:()=>`الحُكم على ${NAME[e.to]}: ${esc(e.text)}`})[e.k]?.()||'';
 const flat=e=>[e.q,e.ans,e.guess,e.text,e.note,e.a,e.n,e.cat].filter(Boolean).join(' ');
+const oldSc=e=>e.game==='quiz'&&e.sc.some(x=>x>10)?[0,1].map(i=>{const l=log.filter(x=>x.k==='quiz'&&x.id.split(':')[0]===e.id.split(':')[0]);return l.filter(x=>x.ok[i]).length}):e.sc.map(x=>+x||0);
 const KG={quiz:'quiz',know:'know',card:'cards',mem:'story',verd:'duel',deep:'deep'};
 // ---------- تحليل الأسئلة والإجابات: نبني على إيه، نعدّل إيه، نحذف إيه ----------
 const BANK=()=>({quiz:[...new Set(QUIZ.filter(c=>c.n!=='من كله').flatMap(c=>c.q.map(q=>q.q)))],know:KNOW.map(q=>q.q),deep:DEEP.flat(),cards:[...TRUTH,...DARE]});
@@ -480,7 +481,7 @@ function statReport(){const S=stats();return['تحليل أسئلة اللعبة
 function logView(){const f=(ui.find||'').trim(),days=new Map;
  for(const e of[...log].reverse()){if(e.k==='rate'||e.k==='time'||e.k==='skip'||f&&!flat(e).includes(f))continue;const d=new Date(e.t).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),k=e.id.split(':')[0];if(!days.has(d))days.set(d,new Map);const m=days.get(d);if(!m.has(k))m.set(k,[]);m.get(k).push(e)}
  for(const t of f?[]:tasks.filter(t=>t.done&&!t.del)){const d=new Date(t.u).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(!days.has(d))days.set(d,new Map);const m=days.get(d);if(!m.has('tasks'))m.set('tasks',[]);m.get('tasks').push(t)}
- const game=(k,l)=>{if(k==='tasks')return`<h3>واجبات خلصت</h3><ul>${l.map(t=>`<li>${esc(t.text)}<small>على ${NAME[t.to]}</small></li>`).join('')}</ul>`;const end=l.find(e=>e.k==='end'),r=l.filter(e=>e.k!=='end').reverse(),n=GN[end?.game||KG[r[0]?.k]]||'لعبة';return`<h3>${n}${end?`<small>${end.game==='story'?`${+end.stars||0} نجوم`:`وليد ${+end.sc[0]||0}، مريومة ${+end.sc[1]||0}`}</small>`:'<small>ماكملتش</small>'}</h3>${r.length?`<ul>${r.map(e=>`<li>${line(e)}</li>`).join('')}</ul>`:''}`};
+ const game=(k,l)=>{if(k==='tasks')return`<h3>واجبات خلصت</h3><ul>${l.map(t=>`<li>${esc(t.text)}<small>على ${NAME[t.to]}</small></li>`).join('')}</ul>`;const end=l.find(e=>e.k==='end'),r=l.filter(e=>e.k!=='end').reverse(),n=GN[end?.game||KG[r[0]?.k]]||'لعبة';return`<h3>${n}${end?`<small>${end.game==='story'?`${+end.stars||0} نجوم`:`وليد ${oldSc(end)[0]}، مريومة ${oldSc(end)[1]}`}</small>`:'<small>ماكملتش</small>'}</h3>${r.length?`<ul>${r.map(e=>`<li>${line(e)}</li>`).join('')}</ul>`:''}`};
  const all=[...days];
  const rev=i=>{const l=lastOf(kn(i)).filter(e=>!hit(e));return l.length?`<details class="card"><summary>${i?'وليد يراجع عن مريومة':'مريومة تراجع عن وليد'} (${l.length})</summary><ul>${l.map(e=>`<li>${esc(e.q)}: <b>${esc(e.ans)}</b><small>التخمين كان: ${esc(e.guess)}</small></li>`).join('')}</ul></details>`:''};
  return`<div class="home"><h1>الأرشيف</h1><p>كل لعبة بتتحفظ هنا بتاريخها، والصفحة دي بتظهر لوليد بس. فيه نسخة احتياطي على موبايل مريومة، ولو حاجة ناقصة بتكمل منها.</p></div>
@@ -494,7 +495,7 @@ function report(){const L=['أرشيف على قلب واحد'],sec=(t,l)=>{if(l
  sec('صراحة وتحدي',log.filter(e=>e.k==='card').map(e=>`${NAME[e.who]}، ${e.text} ${e.ok?'تم':'هروب'}${e.note?'، الإجابة: '+e.note:''}`));
  sec('الذكريات',log.filter(e=>e.k==='mem').map(e=>`${e.q}: ${e.a}${e.n?'، '+e.n:''}`));
  sec('أسئلة معلومات غلط فيها الاتنين',log.filter(e=>e.k==='quiz'&&!e.ok[0]&&!e.ok[1]).map(e=>e.q));
- sec('النتايج',log.filter(e=>e.k==='end').map(e=>`${day(e.t)}، ${GN[e.game]}: ${e.game==='story'?e.stars+' نجوم':`وليد ${e.sc[0]}، مريومة ${e.sc[1]}`}`));return L.join('\n')}
+ sec('النتايج',log.filter(e=>e.k==='end').map(e=>`${day(e.t)}، ${GN[e.game]}: ${e.game==='story'?e.stars+' نجوم':`وليد ${oldSc(e)[0]}، مريومة ${oldSc(e)[1]}`}`));return L.join('\n')}
 let html='',sc='',flipTo,shown='';
 function render(){let h;const act=G().game&&ot()&&G().order?.includes(me().pid)&&G().order.includes(ot().pid)&&!ui.edit;
  if(act)try{capture()}catch(e){console.error(e)}
@@ -517,8 +518,8 @@ two(){const o=1-mine.av;local={i:0,p:[{pid:'a',name:mine.name,av:mine.av},{pid:'
 exitlocal(){local=null;sync()},swap(){local.i=1-local.i;ui.err='';ui.verd='';render();scrollTo(0,0)},
 start:v=>start(v),askq(){ui.q=1;render()},noq(){ui.q=0;render()},quit(){ui.q=0;put({game:null,...(G().game==='deep'&&!G().end?{zp:(+G().zp||0)+1}:{}),...(G().game==='know'?{kp:G().kp+(G().end?0:G().r+1)}:{})})},
 cat:v=>G().ph==='pick'&&put({cat:+v,ph:'go'}),
-qa(v){if(!inp(me()))give({a:+v,p:+v?0:500+Math.round(500*left()/SEC)})},
-qnext(){const sc={...G().sc};for(const p of[me(),ot()])sc[p.pid]=(sc[p.pid]||0)+(+inp(p)?.p||0);if(G().r+1<N)put({sc,r:G().r+1});else finish(sc,{qp:{...G().qp,[G().cat]:((G().qp||{})[G().cat]||0)+N}})},
+qa(v){if(!inp(me()))give({a:+v,p:+v?0:1})},
+qnext(){const sc={...G().sc};for(const p of[me(),ot()])sc[p.pid]=(sc[p.pid]||0)+(inp(p)?.p?1:0);if(G().r+1<N)put({sc,r:G().r+1});else finish(sc,{qp:{...G().qp,[G().cat]:((G().qp||{})[G().cat]||0)+N}})},
 ans:v=>inp(me())==null&&give(+v),
 deepgo(){const v=draft().trim();if(!v)return $('deep')?.focus();ui.dk='';give(v)},dv(v){if(deepV()==null)put({vd:{k:key(),v:+v}})},dnx(){const v=deepV();if(v==null)return;const gs=G().order[1-G().r%2],sc={...G().sc,[gs]:(+G().sc[gs]||0)+v};G().r+1<N?put({sc,r:G().r+1}):finish(sc,{zp:(+G().zp||0)+1})},
 knext(){const o=G().order,s=o[G().r%2],gs=o[1-G().r%2],sc=inp(by(s))===inp(by(gs))?plus(G().sc,gs):G().sc;G().r+1<N?put({sc,r:G().r+1}):finish(sc,{kp:G().kp+N})},
