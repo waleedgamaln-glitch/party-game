@@ -51,8 +51,14 @@ h3{font-size:22px;margin-top:20px;color:var(--hot)}h3 small{color:var(--ink)}h3+
 .ask{background:#ffe14a;color:#22093f;border-radius:16px;padding:14px}.ask button{min-height:48px}.ask .go{background:#22093f;color:#fff}.code{font:700 52px/1.2 'Readex Pro',Tahoma,sans-serif;letter-spacing:12px;text-align:center;background:#1a0833;border-radius:16px;padding:12px;color:var(--hot);user-select:all}
 .round{align-self:center;justify-self:center;background:#ffffff22;border-radius:20px;padding:6px 18px;font-weight:600;width:max-content;margin-inline:auto}
 .race{display:grid;gap:8px}.race>div{display:grid;grid-template-columns:auto 1fr 2ch;gap:10px;align-items:center}.race .tr{height:16px;border-radius:9px;background:#ffffff1f;overflow:hidden;display:block}.race b{display:block;height:100%;border-radius:9px;background:#3fdcff;animation:grow .7s ease-out}.race b.p1{background:#ff8fd0}.race strong{font-size:1.25rem;text-align:center}.race small{text-align:center;opacity:.8}@keyframes grow{from{width:var(--from)}}
-.worth{justify-self:start;align-self:flex-start;width:max-content;background:#ffe14a;color:#2a0f52;border-radius:20px;padding:4px 16px;font-weight:600}.worth.w4,.worth.w5{background:#ff4f7b;color:#fff}
+.bq{font-weight:600;margin:0 0 10px;text-align:center}.wager{background:#ffffff12;border-radius:18px;padding:14px;margin:4px 0}.wager .muted{margin:10px 0 0;font-size:14px}.bets{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;justify-items:center}.bets button{width:50px;height:50px;min-height:50px;padding:0;font:600 19px/1 Lexend,Tahoma,sans-serif;border-radius:50%;background:#fff;color:#2a0f52;border:4px solid #cfc3e6}.bets button[aria-pressed=true]{background:#ffe14a;border-color:#fff}.bets button:disabled{background:#ff4b55;border-color:#ff4b55;color:#fff;opacity:1}.lock{opacity:.55}
+.ans{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#12a67b66;border-radius:14px;padding:10px 14px}.ans.no{background:#a81f3f88}.ans p{margin:0}.ans small{display:block}.ans button{width:auto;flex:none}h2 small{font:600 15px Lexend,Tahoma,sans-serif;opacity:.8}
 @media(prefers-reduced-motion:reduce){.race b{animation:none}}
+.games em{font:600 12px Lexend,Tahoma,sans-serif;background:#2c1230;color:#fff;border-radius:10px;padding:2px 8px;vertical-align:middle}
+.games button:nth-child(7){background:#ffb84a}.games button:nth-child(8){background:#8fe36b}.games button:nth-child(9){background:#ff9fc9}.games button:nth-child(10){background:#7fc4ff}
+.emo{font-size:58px;line-height:1.3;text-align:center;margin:6px 0}
+
+.tap{background:#4d3a78;color:#fff;touch-action:manipulation;font-size:52px}.rope{position:relative;height:84px;overflow:hidden}.rope>i{position:absolute;inset:0 auto 0 50%;width:3px;background:#ffe14a}.rope>div{position:absolute;inset:10px 84px;display:flex;justify-content:space-between;align-items:center;transition:transform .18s ease-out}.rope s{position:absolute;inset:46% 58px auto;height:8px;border-radius:4px;background:repeating-linear-gradient(60deg,#d9a35c 0 8px,#a8713a 8px 14px)}.rope img{border-radius:50%;background:#7a4fd0;z-index:1}
 .rate{display:flex;align-items:center;gap:10px;min-height:48px}.rate span{flex:1}.rate button{flex:none;min-height:44px;padding:8px 18px}.st-keep summary{color:var(--ok)}.st-fix summary{color:var(--hot)}.st-del summary{color:#ff8a9d}
 .steps{display:flex;gap:5px}.steps i{flex:1;height:7px;border-radius:4px;background:#ffffff40}.steps i.on{background:#fff}
 .xo,.mem{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,340px);margin:auto}
@@ -187,11 +193,9 @@ const QUIZ=`أفلام ومسلسلات
 لقب "كوكب الشرق" لمين؟|أم كلثوم|فيروز|وردة|أسمهان
 لقب "العندليب الأسمر" لمين؟|عبد الحليم حافظ|فريد الأطرش|محمد فوزي|محرم فؤاد
 مين مؤلف كتاب "الأيام"؟|طه حسين|عباس العقاد|نجيب محفوظ|أحمد شوقي`.split('\n#').map(c=>{const[n,...l]=c.split('\n');return{n,q:l.map(x=>{const[q,...o]=x.split('|');return{q,o}})}});
-// قيمة كل سؤال بالنقط حسب صعوبته: 2 سهل، 3 متوسط، 4 صعب، 5 الأصعب
-['225433322233','224254222333','222222334242','443423333322','332523452224','254353234223'].forEach((l,i)=>QUIZ[i].q.forEach((q,j)=>q.v=+l[j]||2));
 QUIZ.push({n:'من كله',q:QUIZ.flatMap(c=>c.q)});
-const GOAL=30,ptsN=n=>n===1?'نقطة':n===2?'نقطتين':n+' نقط';
-const SEC=15;
+const ptsN=n=>n===1?'نقطة':n===2?'نقطتين':n>10?n+' نقطة':n+' نقط';
+const SEC=20;
 const TRUTH=`إيه أول حاجة خدت بالك منها فيّا؟
 إمتى حسيت إن الموضوع بقى جد؟
 إيه أكتر موقف ضحكك واحنا مع بعض؟
@@ -249,7 +253,7 @@ let log=[],tasks=[];try{const d=JSON.parse(localStorage.getItem('party-log'))||{
 const saveLog=()=>{try{localStorage.setItem('party-log',JSON.stringify({log,tasks}))}catch{}};
 const rec=e=>{if(log.some(x=>x.id===e.id))return;log.push({...e,t:Date.now()});saveLog()};
 const QE=e=>typeof e.q==='string'&&Object.hasOwn(GN,e.game);
-const KO={rate:e=>QE(e)&&(e.up===0||e.up===1),time:e=>QE(e)&&Number.isFinite(e.ms),skip:QE,quiz:e=>typeof e.q==='string'&&Array.isArray(e.ok),know:e=>typeof e.q==='string'&&(e.about===0||e.about===1),card:e=>typeof e.text==='string'&&(e.who===0||e.who===1),deep:e=>typeof e.q==='string'&&(e.about===0||e.about===1)&&[0,1,2].includes(e.v),mem:e=>typeof e.q==='string',end:e=>Array.isArray(e.sc),verd:e=>typeof e.text==='string'&&(e.to===0||e.to===1)};
+const KO={rate:e=>QE(e)&&(e.up===0||e.up===1),time:e=>QE(e)&&Number.isFinite(e.ms),skip:QE,quiz:e=>typeof e.q==='string'&&Array.isArray(e.ok),know:e=>typeof e.q==='string'&&(e.about===0||e.about===1),card:e=>typeof e.text==='string'&&(e.who===0||e.who===1),deep:e=>typeof e.q==='string'&&(e.about===0||e.about===1)&&[0,1,2].includes(e.v),mem:e=>typeof e.q==='string',end:e=>Array.isArray(e.sc),verd:e=>typeof e.text==='string'&&(e.to===0||e.to===1),bus:e=>typeof e.q==='string'&&[0,1].every(i=>Array.isArray(e.w?.[i])&&Array.isArray(e.p?.[i])),who:e=>typeof e.q==='string'&&[0,1].every(i=>e.pick?.[i]===0||e.pick?.[i]===1),emo:e=>typeof e.q==='string'&&Array.isArray(e.ok)&&Array.isArray(e.pick)};
 // الأرشيف عند الاتنين بيكمّل بعضه أول ما يتوصلوا
 window.partyArchive=()=>log;window.onPartyArchive=l=>{if(!Array.isArray(l))return;const h=new Set(log.map(e=>e.id));let n=0;for(const e of l)if(e&&typeof e.id==='string'&&Number.isFinite(e.t)&&Object.hasOwn(KO,e.k)&&KO[e.k](e)&&!h.has(e.id)){h.add(e.id);log.push(e);n++}if(n){log.sort((a,b)=>a.t-b.t);saveLog();render()}};
 navigator.storage?.persist?.().catch(()=>{});
@@ -280,7 +284,7 @@ const curQ=()=>{const g=G();return g.game==='quiz'&&g.ph!=='pick'?quizQ().q:g.ga
 const revealed=()=>{const g=G(),a=inp(me()),b=inp(ot());return!g.end&&(g.game==='quiz'?g.ph!=='pick'&&a&&b:g.game==='know'?a!=null&&b!=null:g.game==='deep'?deepV()!=null:g.game==='cards'&&g.ph!=='pick')};
 const rateBar=()=>{if(!revealed())return'';const q=curQ(),d=log.find(e=>e.k==='rate'&&e.id===key()+(G().sw?'b':'')+':rate'+me().av);return`<div class="rate">${d?`<span role="status">${d.up?'تمام، السؤال ده عجبك.':'تمام، السؤال ده مش عاجبك.'}</span>`:`<span>رأيك في السؤال؟</span>${btn('rate','حلو','',1)}${btn('rate','مش حلو','',0)}`}</div>`};
 function give(val){const k=key()+me().pid;if(shownAt.k===k&&['quiz','know','deep'].includes(G().game))ev({k:'time',ms:Math.min(3e5,Math.round(performance.now()-shownAt.t))});me().in={k:key(),val};sync()}
-function start(game){const o=[me().pid,ot().pid].sort();put({id:rid(),game,order:Math.random()<.5?o:o.reverse(),r:0,st:0,sc:{},ph:'pick',sw:0,b:'.........',t:0,f:[],m:{},stars:0,end:false,log:null})}
+function start(game){const o=[me().pid,ot().pid].sort();put({id:rid(),game,order:Math.random()<.5?o:o.reverse(),r:0,st:0,sc:{},ph:'pick',sw:0,b:'.........',t:0,f:[],m:{},stars:0,end:false,log:null,ub:{}})}
 const plus=(sc,pid)=>pid?{...sc,[pid]:(sc[pid]||0)+1}:sc;
 function finish(sc,x={}){x={n:G().r+1,...x};const[a,b]=G().order,A=sc[a]||0,B=sc[b]||0;put({sc,end:true,celeb:(+G().celeb||0)+1,wins:A===B?G().wins:plus(G().wins,A>B?a:b),...x})}
 // ---------- الرسم ----------
@@ -307,14 +311,19 @@ const ART=[`<circle cx="85" cy="44" r="40" fill="#22093f"/><path d="M85 44V4a40 
 `<path d="M58 6h54v24q0 24-27 26-27-2-27-26z" fill="#c4541c"/><path d="M58 14H42q0 24 20 26m50-26h16q0 24-20 26" fill="none" stroke="#c4541c" stroke-width="6"/><path d="M80 54h10v12h14v10H66V66h14z" fill="#83300c"/><path d="M68 12v16q0 12 8 18" stroke="#ffc6a1" stroke-width="5" fill="none" stroke-linecap="round"/>`,
 `<path d="M8 70q26-30 54-14t46-14 50-24" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="2 13" stroke-linecap="round"/><g transform="translate(4 38) scale(.5)">${SYM[0]}</g><g transform="translate(72 24) scale(.45)">${SYM[4]}</g><path d="M146 40V4l20 9-20 9" fill="#d42a50" stroke="#83300c" stroke-width="3"/>`];
 ART.push(`<g transform="translate(2 22)">${face(0)}</g><g transform="translate(106 22)">${face(1)}</g><path d="M85 66C40 40 58 12 85 32c27-20 45 8 0 34z" fill="#ff3b5f"/><path d="M74 40h22M74 49h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`);
-const NAMES=[['quiz','بارتي المعلومات','كل سؤال وله نقطه، وأول واحد يوصل 30 يكسب'],['know','مين يعرف التاني؟','خمّن اختيار التاني، والجولات مفتوحة'],['cards','صراحة ولا تحدي','كروت بالدور، والتاني يحكم'],['duel','المنافسة','XO وسرعة وذاكرة، جولات مفتوحة والكسبان يحكم'],['story','رحلتنا','محطات من ذكرياتكم انتوا'],['deep','قلبي عارفك','اكتبوا الإجابة انتوا الاتنين، ونشوف مطابقة ولا لأ. من الأكل لحد أسرار القلب']];
+ART.push(`<rect x="14" y="14" width="142" height="50" rx="12" fill="#d42a50"/><path d="M24 24h22v18H24zM52 24h22v18H52zM80 24h22v18H80zM108 24h22v18h-22zM136 24h14v32h-14z" fill="#fff"/><path d="M14 50h118" stroke="#ffe14a" stroke-width="5"/><g fill="#2c1230"><circle cx="44" cy="66" r="12"/><circle cx="122" cy="66" r="12"/></g><g fill="#fff"><circle cx="44" cy="66" r="4"/><circle cx="122" cy="66" r="4"/></g>`,
+`<path d="M50 48q35 10 70 0" fill="none" stroke="#a8713a" stroke-width="8" stroke-linecap="round"/><path d="M85 52v18l-9-5m9 5 9-5" fill="none" stroke="#d42a50" stroke-width="5"/><g transform="translate(-2 12)">${face(0)}</g><g transform="translate(112 12)">${face(1)}</g>`,
+`<g transform="translate(6 18)">${face(0)}</g><g transform="translate(104 18)">${face(1)}</g><text x="85" y="62" text-anchor="middle" font-family="Lalezar,Tahoma" font-size="60" fill="#d42a50">؟</text>`,
+`<circle cx="48" cy="42" r="28" fill="#ffe14a" stroke="#2c1230" stroke-width="3"/><circle cx="39" cy="36" r="4" fill="#2c1230"/><circle cx="57" cy="36" r="4" fill="#2c1230"/><path d="M34 48q14 14 28 0" fill="none" stroke="#2c1230" stroke-width="4" stroke-linecap="round"/><path d="M84 42h14m-7-7v14" stroke="#2c1230" stroke-width="5" stroke-linecap="round"/><path d="M134 68C98 46 112 20 134 36c22-16 36 10 0 32z" fill="#ff3b5f"/>`);
+const NAMES=[['quiz','بارتي المعلومات','10 أسئلة، وراهن على كل إجابة من 1 لـ10'],['know','مين يعرف التاني؟','خمّن اختيار التاني، والجولات مفتوحة'],['cards','صراحة ولا تحدي','كروت بالدور، والتاني يحكم'],['duel','المنافسة','XO وسرعة وذاكرة، جولات مفتوحة والكسبان يحكم'],['story','رحلتنا','محطات من ذكرياتكم انتوا'],['deep','قلبي عارفك','اكتبوا الإجابة انتوا الاتنين، ونشوف مطابقة ولا لأ. من الأكل لحد أسرار القلب'],['bus','أتوبيس كومبليت','كلمة بالحرف، وراهن عليها، وممنوع التكرار'],['tug','شد الحبل','اللي صوابعه أسرع يشد الحبل'],['who','مين فينا؟','مين العنيد؟ ومين بيصالح الأول؟'],['emo','فك الإيموجي','فيلم أو مثل أو أكلة من الإيموجي']];
 const btn=(a,t,c='',v='',d=0)=>`<button class="${c}" data-a="${a}" data-v="${esc(v)}" ${d?'disabled':''}>${t}</button>`;
 const wait=t=>`<p class="muted" role="status">${t}</p>`;
 const nm=p=>esc(p?p.name:NAME[1-mine.av]);
 // ---------- الشاشات ----------
 function hostSay(){const g=G(),a=inp(me()),b=inp(ot()),p=l=>l[(+g.r||0)%l.length],s=g.sc||{},A=s[me().pid]||0,B=s[ot().pid]||0;
- if(g.end)return g.game==='story'?'رحلة تستاهل جايزة. تصفيق ليكم انتوا الاتنين!':A===B?'تعادل! بقرار الحَكَم، انتوا الاتنين كسبانين.':`بقرار الحَكَم: ${nm(A>B?me():ot())} ${w(A>B?me():ot(),'بطل','بطلة')} الليلة!`;
- if(g.game==='quiz'){if(g.ph==='pick')return'أهلًا بيكم في البارتي! اختاروا الموضوع والحُكم عليّا.';if(a&&b)return a.p&&b.p?'الاتنين صح! النقط للاتنين، ومحدش سايب التاني.':a.p||b.p?`${nm(a.p?me():ot())} ${w(a.p?me():ot(),'خطف','خطفت')} السؤال! تصفيق.`:'ولا إجابة صح؟ هعتبر نفسي ماشوفتش حاجة.';return p(['ركّزوا، السؤال ده فيه لعب.','الإيد على الزرار!','الصعب نقطه أكتر يا نجوم.','هدوء في الاستوديو من فضلكم.'])}
+ if(g.end&&g.game==='who')return'الحَكَم سجّل كل حاجة، ومفيش رجوع في الكلام!';if(g.end)return g.game==='story'?'رحلة تستاهل جايزة. تصفيق ليكم انتوا الاتنين!':A===B?'تعادل! بقرار الحَكَم، انتوا الاتنين كسبانين.':`بقرار الحَكَم: ${nm(A>B?me():ot())} ${w(A>B?me():ot(),'بطل','بطلة')} الليلة!`;
+ if(g.game==='quiz'){if(g.ph==='pick')return'أهلًا بيكم في البارتي! اختاروا الموضوع والحُكم عليّا.';if(a&&b)return a.p&&b.p?'الاتنين صح! النقط للاتنين، ومحدش سايب التاني.':a.p||b.p?`${nm(a.p?me():ot())} ${w(a.p?me():ot(),'خطف','خطفت')} السؤال! تصفيق.`:'ولا إجابة صح؟ هعتبر نفسي ماشوفتش حاجة.';return p(['ركّزوا، السؤال ده فيه لعب.','الإيد على الزرار!','واثق؟ العب بالعشرة. شاكك؟ خليها واحد.','هدوء في الاستوديو من فضلكم.'])}
+ if(['bus','tug','who','emo'].includes(g.game))return newSay();
  if(g.game==='know')return a!=null&&b!=null?a===b?p(['ده حب ده ولا تجسس؟','حافظين بعض! الحَكَم منبهر.','إجابة نموذجية، برافو.']):p(['يا خبر! فيه قعدة عتاب الليلة.','الحَكَم محتاج يراجع العلاقة دي.','قريبة! بس لأ.']):'من غير غش، كل واحد عينه في موبايله.';
  if(g.game==='deep'){const v=deepV();return v!=null?[p(['الحَكَم شايف إن فيه جلسة تعارف مطلوبة.','مش مطابقة! بس دلوقتي بقيتوا عارفين.']),'قريبة! الحَكَم بيديها نقطة تشجيع.',p(['نفس الإجابة! ده اسمه توارد قلوب.','مطابقة! الحَكَم بيمسح دمعته.'])][v]:a!=null&&b!=null?'الإجابتين قدامنا، والكلمة لصاحب السؤال.':'اكتبوا من قلبكم، ومحدش يقول للتاني.'}
  if(g.game==='cards')return g.ph==='pick'?p(['صراحة ولا تحدي؟ الشجاع يختار بسرعة.','الكروت سخنت، مين جاهز؟']):'أنا شاهد على كل حاجة، ومفيش هروب.';
@@ -322,17 +331,17 @@ function hostSay(){const g=G(),a=inp(me()),b=inp(ot()),p=l=>l[(+g.r||0)%l.length
  return g.st?'احكولي أكتر، الحَكَم بيحب الذكريات.':'اكتبوا أحلى ذكرياتكم، والسر في بير.'}
 const host=()=>`<div class="host"><img src="cat-face.webp" width="64" height="64" alt="الحَكَم"><p role="status">${hostSay()}</p></div>`;
 const profile=()=>`<div class="card"><h2>مين ماسك الموبايل؟</h2><div class="avs">${NAME.map((n,i)=>btn('iam',port(i)+`<span class="big">أنا ${n}</span>`,'',i)).join('')}</div></div>`;
-const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 20</p>';
+const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 21</p>';
 function home(){
  if(ui.log&&!ui.edit)return ui.log==='t'||me().av!==0?tasksView():ui.log==='q'?statView():logView();
- if(ui.edit)return`<div class="home"><h1>على قلب واحد</h1><p>ست ألعاب ليكم انتوا الاتنين، تكتشفوا بيها قلوبكم قريبة قد إيه.</p></div>${profile()}${VER}`;
+ if(ui.edit)return`<div class="home"><h1>على قلب واحد</h1><p>عشر ألعاب ليكم انتوا الاتنين، تكتشفوا بيها قلوبكم قريبة قد إيه.</p></div>${profile()}${VER}`;
  const o=ot(),ok=o&&(local||here);let top;
  if(ok){const W=G().wins||{},a=W[me().pid]||0,b=W[o.pid]||0;top=`<div class="home"><h1>${nm(me())} و${nm(o)}</h1><p>${a+b&&o.av!==me().av?`الفوز لحد دلوقتي: ${nm(me())} ${+a}، ${nm(o)} ${+b}.`:o.av===me().av?'انتوا الاتنين اخترتوا نفس الشخصية. حد فيكم يدوس بدّل الشخصية.':'الاتنين هنا. اختاروا لعبة وهتفتح عندكم انتوا الاتنين.'}</p></div>`}
  else top=`<div class="home"><h1>أهلًا ${nm(mine)}</h1><p role="status">${window.linkMsg||(net==='on'?`مستنيين ${nm(null)}. اللعبة هتفتح لوحدها أول ما ${w({av:1-mine.av},'يدخل','تدخل')}.`:'بنوصّل الموبايلين…')}</p></div>
  <div class="card"><h2>عشان تلعبوا من موبايلين</h2>${window.linkWhy==='net'?`<p role="alert"><b>${nm(null)} على نفس الكود، بس الشبكة مانعة الربط المباشر. بنجرّب طريق تاني، استنوا شوية واللعبة مفتوحة عند الاتنين.</b></p>`:''}${window.pairAsk?.()?`<div class="ask" role="alert"><p><b>فيه موبايل كتب الكود بتاعك. ${w({av:1-mine.av},'ده','دي')} ${nm(null)}؟</b></p><div class="row">${btn('pairy','أيوه، '+w({av:1-mine.av},'دخّله','دخّلها'),'go')}${btn('pairn','لأ')}</div></div>`:''}<p>قول الكود ده لـ${nm(null)}، ${w({av:1-mine.av},'يكتبه على موبايله','تكتبه على موبايلها')} مرة واحدة بس، واللعبة مفتوحة عندكم انتوا الاتنين.</p><p class="code" dir="ltr" aria-label="كود الغرفة">${(window.roomCode?.()||'')}</p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('يلا نلعب «على قلب واحد»! '+inviteLink())}">ابعت اللينك على واتساب</a>${btn('copy',ui.cp||'انسخ اللينك')}<label>أو اكتب الكود اللي عند ${nm(null)}<input id="room" dir="ltr" inputmode="numeric" autocomplete="off" maxlength="4" value="${esc(ui.room)}" placeholder="4 أرقام"></label>${window.pairMsg?`<p role="status"><b>${window.pairMsg}</b></p>`:''}${btn('room','وصّلني','go')}${btn('two','العبوا على موبايل واحد دلوقتي','')}</div>`;
- return top+`<div class="games">${NAMES.map((n,i)=>`<button data-a="start" data-v="${n[0]}" ${ok?'':'disabled'}><svg viewBox="0 0 170 84" aria-hidden="true">${ART[i]}</svg><span class="big">${n[1]}</span><span>${n[2]}</span></button>`).join('')}</div><p class="muted">إجابات الألعاب بتتحفظ في الأرشيف.</p>${VER}<div class="row">${local?btn('exitlocal','رجوع للعب من موبايلين','line'):btn('edit','بدّل الشخصية','line')}${btn('log',`الواجبات${tasks.some(t=>!t.del&&!t.done)?` (${tasks.filter(t=>!t.del&&!t.done).length})`:''}`,'line','t')}${me().av===0?btn('log','الأرشيف','line','a'):''}${window.installEvt?btn('install','ثبّت اللعبة على الموبايل','go'):''}</div>`}
+ return top+`<div class="games">${NAMES.map((n,i)=>`<button data-a="start" data-v="${n[0]}" ${ok?'':'disabled'}><svg viewBox="0 0 170 84" aria-hidden="true">${ART[i]}</svg><span class="big">${n[1]}${i>5?' <em>جديد</em>':''}</span><span>${n[2]}</span></button>`).join('')}</div><p class="muted">إجابات الألعاب بتتحفظ في الأرشيف.</p>${VER}<div class="row">${local?btn('exitlocal','رجوع للعب من موبايلين','line'):btn('edit','بدّل الشخصية','line')}${btn('log',`الواجبات${tasks.some(t=>!t.del&&!t.done)?` (${tasks.filter(t=>!t.del&&!t.done).length})`:''}`,'line','t')}${me().av===0?btn('log','الأرشيف','line','a'):''}${window.installEvt?btn('install','ثبّت اللعبة على الموبايل','go'):''}</div>`}
 const handoff=()=>local?`<div class="row">${btn('swap',`الموبايل مع ${nm(me())}. سلّمه لـ${nm(ot())}`,'line')}</div>`:'';
-function bar(){const s=G().sc||{};return`<div class="bar"><div class="who">${fsvg(me().av)}<span>${nm(me())}</span></div><span class="big">${G().game==='quiz'?quizLive(me())+' : '+quizLive(ot()):+(s[me().pid]||0)+' : '+(+(s[ot().pid]||0))}</span><div class="who ${local||here?'':'off'}">${fsvg(ot().av)}<span>${nm(ot())}</span></div></div>${!local&&!here?wait(`${nm(ot())} مش على الخط دلوقتي. اللعبة محفوظة ومستنية.`):''}`}
+function bar(){const s=G().sc||{};return`<div class="bar"><div class="who">${fsvg(me().av)}<span>${nm(me())}</span></div><span class="big">${['quiz','bus'].includes(G().game)?quizLive(me())+' : '+quizLive(ot()):+(s[me().pid]||0)+' : '+(+(s[ot().pid]||0))}</span><div class="who ${local||here?'':'off'}">${fsvg(ot().av)}<span>${nm(ot())}</span></div></div>${!local&&!here?wait(`${nm(ot())} مش على الخط دلوقتي. اللعبة محفوظة ومستنية.`):''}`}
 // الجولات مفتوحة: اللعبة بتكمل لحد ما حد يدوس "خلصنا"
 const steps=r=>`<p class="round">الجولة ${r+1}</p>`;
 const nx=a=>btn(a,'السؤال اللي بعده','go')+btn(a,'خلصنا، النتيجة','line','e');
@@ -345,7 +354,7 @@ const DEEP=[['الأكلة المفضلة','المشروب المفضل','الح
 const dT=r=>r<4?0:r<7?1:r<10?2:r%3,dCnt=(T,to)=>range(to).filter(r=>dT(r)===T).length;
 const deepQ=()=>{const r=G().r,T=dT(r),L=DEEP[T];return L[shuf(range(L.length),G().s0+'d'+T)[((+G().zp||0)*[4,3,3][T]+(+(G().zu||[])[T]||0)+dCnt(T,r))%L.length]]};
 // الأسئلة اللي اتلعبت، عشان المرة الجاية تبدأ من بعدها
-const usedQ=()=>{const g=G(),k=g.r+1;return g.game==='deep'?{zu:[0,1,2].map(T=>(+(g.zu||[])[T]||0)+dCnt(T,k))}:g.game==='know'?{kp:g.kp+k}:g.game==='quiz'&&g.ph!=='pick'?{qp:{...g.qp,[g.cat]:((g.qp||{})[g.cat]||0)+k}}:{}};
+const usedQ=()=>{const g=G(),k=g.r+1;return g.game==='deep'?{zu:[0,1,2].map(T=>(+(g.zu||[])[T]||0)+dCnt(T,k))}:g.game==='know'?{kp:g.kp+k}:g.game==='quiz'&&g.ph!=='pick'?{qp:{...g.qp,[g.cat]:((g.qp||{})[g.cat]||0)+k}}:NEWP[g.game]?{[NEWP[g.game]]:(+g[NEWP[g.game]]||0)+k}:{}};
 const DV=60,txt=p=>{const v=inp(p);return typeof v==='string'?v.slice(0,DV):null};
 // توحيد الكتابة: الهمزات والتشكيل وال التعريف مايفرقوش
 const norm=t=>t.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').map(x=>x.length>4&&x.startsWith('ال')?x.slice(2):x).join(' ');
@@ -366,15 +375,23 @@ function know(){const q=knowQ(),sub=by(G().order[G().r%2]),I=sub===me(),a=inp(me
 const quizC=()=>QUIZ[G().r<QUIZ[G().cat].q.length?G().cat:6];
 const quizQ=()=>{const c=QUIZ[G().cat],L=c.q.length;if(G().r>=L){const o=QUIZ[6].q.filter(x=>!c.q.some(y=>y.q===x.q)),l=o.length?o:c.q;return l[shuf(range(l.length),G().id+'o')[(G().r-L)%l.length]]}const p=((G().qp||{})[G().cat]||0)+G().r;return c.q[shuf(range(c.q.length),G().s0+'q'+G().cat)[p%c.q.length]]};
 let Q={},auto;const left=()=>Math.max(0,SEC-(performance.now()-Q.t0)/1000);
+// كل لاعب يراهن على إجابته برقم من 1 لـ10، وكل رقم يتلعب مرة واحدة في كل 10 أسئلة
+const ALL=range(10).map(i=>i+1),setEnd=()=>G().r%10===9;
+const betOf=p=>{const b=+inp(p)?.b;return b>=1&&b<=10?b:1};
+const usedB=p=>{const u=(G().ub||{})[p.pid]||[];return u.length>9?[]:u},freeBets=p=>ALL.filter(n=>!usedB(p).includes(n));
+const myBet=()=>ui.bet?.k===key()+me().pid?ui.bet.v:0;
+const nextUb=()=>Object.fromEntries([me(),ot()].map(p=>[p.pid,[...usedB(p),betOf(p)]]));
 // السكور شامل السؤال اللي لسه متكشف، عشان يزيد قدامهم على طول
-const quizLive=p=>(+G().sc[p.pid]||0)+(G().ph!=='pick'&&!G().end&&inp(me())&&inp(ot())&&inp(p).p?quizQ().v:0);
-const quizWon=()=>Math.max(quizLive(me()),quizLive(ot()))>=GOAL;
-const race=()=>`<div class="race">${[me(),ot()].map(p=>{const n=quizLive(p),was=Math.min(100,(+G().sc[p.pid]||0)/GOAL*100);return`<div><span>${nm(p)}</span><i class="tr"><b class="p${p.av}" style="--from:${was}%;width:${Math.min(100,n/GOAL*100)}%"></b></i><strong>${n}</strong></div>`}).join('')}<small>أول واحد يوصل ${GOAL} يكسب</small></div>`;
-function quiz(){if(G().ph==='pick')return`<div class="card"><h2>هتتسابقوا في إيه؟</h2><p class="muted">أول واحد يختار، يبدأ عند الاتنين. كل سؤال مكتوب عليه بكام نقطة، وأول واحد يوصل ${GOAL} يكسب. ${SEC} ثانية لكل سؤال.</p><div class="cats">${QUIZ.map((c,i)=>btn('cat',c.n,i===6?'go':'',i)).join('')}</div></div>`;
+const won=p=>G().game==='bus'?(both()?roundPts()[p===me()?0:1]:0):G().ph!=='pick'&&inp(me())&&inp(ot())&&inp(p).p?betOf(p):0;
+const quizLive=p=>(+G().sc[p.pid]||0)+(G().end?0:won(p));
+const race=()=>{const M=55*(1+Math.floor(G().r/10));return`<div class="race">${[me(),ot()].map(p=>{const n=quizLive(p),was=(+G().sc[p.pid]||0)/M*100;return`<div><span>${nm(p)}</span><i class="tr"><b class="p${p.av}" style="--from:${was}%;width:${n/M*100}%"></b></i><strong>${n}</strong></div>`}).join('')}</div>`};
+const betRow=()=>`<div class="wager"><p class="bq">نقط الرهان${myBet()?`: ${ptsN(myBet())}`:''}</p><div class="bets">${ALL.map(n=>`<button data-a="bet" data-v="${n}" aria-pressed="${myBet()===n}" aria-label="${ptsN(n)}" ${freeBets(me()).includes(n)?'':'disabled'}>${n}</button>`).join('')}</div><p class="muted">${w(me(),'واثق؟ العب','واثقة؟ العبي')} بالكبير. ${w(me(),'شاكك؟ العب','شاكة؟ العبي')} بالصغير. كل رقم بيتلعب مرة واحدة.</p></div>`;
+const betNx=a=>setEnd()?btn(a,'10 أسئلة كمان')+btn(a,'النتيجة','go','e'):nx(a);
+function quiz(){if(G().ph==='pick')return`<div class="card"><h2>هتتسابقوا في إيه؟</h2><p class="muted">أول واحد يختار، يبدأ عند الاتنين. 10 أسئلة، ومعاك أرقام من 1 لـ10. قبل كل إجابة راهن برقم: واثق؟ بالكبير. شاكك؟ بالصغير. لو صح تاخد الرقم نقط، وكل رقم بيتلعب مرة واحدة. ${SEC} ثانية لكل سؤال.</p><div class="cats">${QUIZ.map((c,i)=>btn('cat',c.n,i===6?'go':'',i)).join('')}</div></div>`;
  const q=quizQ(),a=inp(me()),b=inp(ot()),done=a&&b,k=key()+me().pid;if(!a&&Q.k!==k)Q={k,t0:performance.now()};
- const pts=(p,v)=>`<p>${nm(p)}: ${+v.p?'صح! +'+ptsN(q.v):v.a<0?'الوقت خلص':'غلط'}</p>`;
- return race()+`<div class="card"><p class="muted">${quizC().n}، سؤال ${G().r+1}</p><p class="worth w${q.v}">السؤال ده بـ <b>${ptsN(q.v)}</b></p>${a?'':`<div class="time"><span id="sec"></span><div><i id="tb"></i></div></div>`}<h2>${q.q}</h2><div class="opts quiz ${done?'done':''}">${shuf(range(4),G().id+G().r).map(i=>`<button data-a="qa" data-v="${i}" aria-pressed="${!!a&&a.a===i}" class="${done&&!i?'right':''}" ${a?'disabled':''}>${q.o[i]}</button>`).join('')}</div>${done?pts(me(),a)+pts(ot(),b)+(quizWon()?btn('qnext','النتيجة','go','e'):nx('qnext')):a?wait(`إجابتك اتسجلت. مستنيين ${nm(ot())}.`):''}</div>`}
-setInterval(()=>{const e=$('sec');if(!e)return;const l=left();e.textContent=Math.ceil(l);$('tb').style.width=l/SEC*100+'%';if(l<=0)give({a:-1,p:0})},100);
+ const pts=(p,v)=>`<p>${nm(p)}: ${w(p,'راهن','راهنت')} بـ${betOf(p)}، ${+v.p?'صح! +'+ptsN(betOf(p)):v.a<0?'الوقت خلص':'غلط، ولا نقطة'}</p>`;
+ return race()+`<div class="card"><p class="muted">${quizC().n}، سؤال ${G().r%10+1} من 10</p>${a?'':`<div class="time"><span id="sec"></span><div><i id="tb"></i></div></div>`}<h2>${q.q}</h2>${a?'':betRow()}<div class="opts quiz ${done?'done':''} ${a||myBet()?'':'lock'}">${shuf(range(4),G().id+G().r).map(i=>`<button data-a="qa" data-v="${i}" aria-pressed="${!!a&&a.a===i}" class="${done&&!i?'right':''}" ${a||!myBet()?'disabled':''}>${q.o[i]}</button>`).join('')}</div>${done?pts(me(),a)+pts(ot(),b)+betNx('qnext'):a?wait(`إجابتك اتسجلت. مستنيين ${nm(ot())}.`):''}</div>`}
+const tickQ=()=>{const e=$('sec');if(!e)return;const l=left();e.textContent=Math.ceil(l);$('tb').style.width=l/SEC*100+'%';if(l<=0)give({a:-1,p:0,...(G().game==='quiz'?{b:myBet()||freeBets(me())[0]}:{})})};setInterval(tickQ,100);
 const deck=()=>{const T=G().kind==='t',a=T?TRUTH:DARE;return a[shuf(range(a.length),G().s0+G().kind)[(T?G().tp:G().dp)%a.length]]};
 function cards(){const d=by(G().order[G().r%2]),I=d===me();let x;
  if(G().ph==='pick')x=I?`<h2>دورك، ${w(me(),'اختار','اختاري')}</h2><div class="row">${btn('pick','صراحة','go','t')}${btn('pick','تحدي','go','d')}</div>`:`<h2>دور ${nm(d)}</h2>${wait('مستنيين الاختيار: صراحة ولا تحدي؟')}`;
@@ -409,6 +426,7 @@ function ending(){const s=G().sc,A=+(s[me().pid]||0),B=+(s[ot().pid]||0);let x;
  if(G().game==='story'){const n=stages().length||1;return map(n,n)+`<div class="card"><h2>وصلتوا سوا</h2><p class="big num">${+G().stars} من ${n*3}</p><p>${G().stars>=n*2.4?'فاكرين كل حاجة. محطتكم الجاية لسه هتتكتب.':'فيه ذكريات محتاجة تتحكي تاني، ودي أحلى حجة لخروجة.'}</p></div>`}
  if(G().game==='deep'){const p=Math.round((A+B)*100/(2*rounds()));x=`<p class="big num">${p}%</p><p>${p>=80?'قلوبكم على نفس الموجة.':p>=50?'عارفين بعض حلو، وكل سؤال بيقرّبكم أكتر.':'لسه فيه حاجات حلوة تتعرف. العبوها تاني بأسئلة جديدة.'}</p>`}
  else if(G().game==='know'){const p=Math.round((A+B)*100/rounds());x=`<p class="big num">${p}%</p><p>${p>=80?'حافظين بعض صم.':p>=50?'عارفين بعض كويس، ولسه فيه مفاجآت.':'واضح إن فيه حكاوي كتير لسه ماتحكتش.'}</p>`}
+ else if(G().game==='who'){const p=Math.round(A*100/rounds());return`<div class="card"><h2>اتفقتوا في ${A} من ${rounds()}</h2><p class="big num">${p}%</p><p>${p>=80?'شايفين بعض بنفس العين.':p>=50?'متفقين على الأساسيات، والباقي نقاش.':'كل واحد شايف التاني غير ما هو شايف نفسه. احكوا!'}</p></div>`}
  else x=`<p class="big num">${A} : ${B}</p>`;
  return`<div class="card"><h2>${A===B?'تعادل!':'الكسبان: '+nm(A>B?me():ot())}</h2>${x}</div>`}
 // حالة سرعة رد الفعل محلية على الجهاز
@@ -418,7 +436,7 @@ function pad(){const z=rx();if(z.s===''){z.s='wait';z.to=setTimeout(()=>{z.s='no
 const mm=()=>local?(me().mems||=range(3).map(i=>({q:IDEAS[i+(local.i?3:0)],a:'',b:'',c:'',n:''}))):mems;
 let feted='';try{feted=localStorage.getItem('party-cel')||''}catch{}
 function party(again){const g=G(),s=g.sc||{},a=me(),b=ot(),A=s[a.pid]||0,B=s[b.pid]||0;if(!again){if(feted===g.id)return;feted=g.id;try{localStorage.setItem('party-cel',feted)}catch{}}
- const all=g.game==='story'||A===B,W=A>B?a:b;window.burstStop?.();window.celebrate?.({tie:A===B&&g.game!=='story',n:+g.celeb||0,av:all?[1,0]:[W.av],name:all?'وليد ومريومة':W.name,pics:PIC.map(p=>p+'.webp')})}
+ const all=g.game==='story'||A===B,W=A>B?a:b;window.burstStop?.();window.celebrate?.({tie:A===B&&g.game!=='story'&&g.game!=='who',n:+g.celeb||0,av:all?[1,0]:[W.av],name:all?'وليد ومريومة':W.name,pics:PIC.map(p=>p+'.webp')})}
 // مين كسب السؤال ده؟ null لو لسه أو محدش جاوب صح
 function roundWin(){const g=G(),a=me(),b=ot(),x=inp(a),y=inp(b),o=g.order;
  if(g.game==='quiz'&&g.ph!=='pick'&&x&&y)return x.p&&y.p?[a,b]:x.p?[a]:y.p?[b]:null;
@@ -426,6 +444,7 @@ function roundWin(){const g=G(),a=me(),b=ot(),x=inp(a),y=inp(b),o=g.order;
  if(g.game==='deep')return deepV()>0?[by(o[1-g.r%2])]:null;
  if(g.game==='story'&&g.st){const s=stages()[g.r],p=s&&(s.by===a?b:a);return p&&(inp(p)||[]).includes('a')?[p]:null}
  if(g.game==='duel'){const W=g.st===0?xoW(g.b):g.st===1?(x&&y?(avg(x)===avg(y)?-1:o.indexOf((avg(x)<avg(y)?a:b).pid)):null):g.st===2&&memW().done?memW().win:null;return W==null?null:W<0?[a,b]:[by(o[W])]}
+ if(['bus','tug','who','emo'].includes(g.game)&&both()){const P=roundPts();return P[0]===P[1]?(P[0]||g.game==='tug'?[a,b]:null):[P[0]>P[1]?a:b]}
  return null}
 let popped='';try{popped=sessionStorage.getItem('party-pop')||''}catch{}
 function pop(){const g=G();let p,k=key();if(g.end)return;p=roundWin();
@@ -434,18 +453,20 @@ function pop(){const g=G();let p,k=key();if(g.end)return;p=roundWin();
  let h=0;for(const c of String(g.id))h=(h*31+c.charCodeAt(0))%420;
  window.burst?.({w:g.game==='deep'&&deepV()===1?'قريبة يا':'',n:h+(+g.r||0)+(g.game==='duel'?+g.st||0:0),av:p.length>1?[0,1]:[p[0].av],name:p[0].name,pics:PIC.map(x=>x+'.webp')})}
 function capture(){const g=G(),a=me(),b=ot();if(a.av===b.av)return;const id=g.id+':'+g.r+':',x=inp(a),y=inp(b),W=a.av?y:x,Y=a.av?x:y;
- if(g.log)rec(g.log);
+ if(g.log&&Object.hasOwn(KO,g.log.k))rec(g.log);
  for(const e of Object.values(b.ev||{}))if(e&&typeof e.id==='string'&&(e.k==='rate'||e.k==='time')&&KO[e.k](e))rec(e);
  if(g.end&&g.game==='duel')for(const[p,o,v]of[[a,b,x],[b,a,y]])if(typeof v==='string')rec({id:g.id+':v'+p.av,k:'verd',by:p.av,to:o.av,text:v});
  if(g.end){const s=g.sc||{},q=a.av?b:a,m=a.av?a:b;rec({id:g.id+':end',k:'end',game:g.game,sc:[+s[q.pid]||0,+s[m.pid]||0],stars:g.stars});return}
  if(g.game==='quiz'&&g.ph!=='pick'&&x&&y)rec({id:id+'q',k:'quiz',cat:quizC().n,q:quizQ().q,right:quizQ().o[0],pick:[W,Y].map(v=>v.a<0?'الوقت خلص':quizQ().o[v.a]),ok:[!!W.p,!!Y.p]});
  if(g.game==='know'&&x!=null&&y!=null){const s=by(g.order[g.r%2]),q=knowQ();rec({id:id+'k',k:'know',about:s.av,q:q.q,ans:q.o[s===a?x:y],guess:q.o[s===a?y:x]})}
  if(g.game==='deep'){const v=deepV();if(v!=null){const s=by(g.order[g.r%2]);rec({id:id+'d',k:'deep',about:s.av,q:deepQ(),ans:txt(s),guess:txt(s===a?b:a),v})}}
+ if(g.game==='emo'&&both())rec({id:id+'e',k:'emo',q:emoQ().q,right:emoQ().o[0],pick:[W,Y].map(v=>v.a<0?'الوقت خلص':emoQ().o[v.a]),ok:[!!W.p,!!Y.p]});
+ if(g.game==='who'&&both())rec({id:id+'w',k:'who',q:whoQ(),pick:[W,Y]});
  if(g.game==='story'&&g.st){const s=stages()[g.r],t=inp(s?.by===a?b:a)||[];if(s&&t.includes('a'))rec({id:id+'m',k:'mem',by:s.by.av,q:s.m.q,a:s.m.a,n:s.m.n,tries:t.length})}}
 const pct=(l,f)=>l.length?Math.round(l.filter(f).length*100/l.length):null;
 const meter=(t,p,n)=>`<div class="meter"><span>${t}</span><b>${p==null?'لسه':p+'%'}</b><div><i style="width:${p||0}%"></i></div><small>${n}</small></div>`;
 const lastOf=l=>{const m=new Map;for(const e of l){m.delete(e.q);m.set(e.q,e)}return[...m.values()].reverse()};
-const GN={quiz:'بارتي المعلومات',know:'مين يعرف التاني؟',cards:'صراحة ولا تحدي',duel:'المنافسة',story:'رحلتنا',deep:'قلبي عارفك'};
+const GN={quiz:'بارتي المعلومات',know:'مين يعرف التاني؟',cards:'صراحة ولا تحدي',duel:'المنافسة',story:'رحلتنا',deep:'قلبي عارفك',bus:'أتوبيس كومبليت',tug:'شد الحبل',who:'مين فينا؟',emo:'فك الإيموجي'};
 const day=t=>new Date(t).toLocaleDateString('ar-EG',{day:'numeric',month:'long'});
 const kn=i=>log.filter(e=>(e.k==='know'||e.k==='deep')&&e.about===i),hit=e=>e.k==='deep'?e.v>0:e.ans===e.guess;
 function cats(i){const c={};for(const e of log)if(e.k==='quiz'&&e.cat!=='من كله'){(c[e.cat]||=[0,0])[1]++;if(e.ok[i])c[e.cat][0]++}return Object.entries(c).filter(x=>x[1][1]>=5).sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1])}
@@ -457,10 +478,13 @@ const line=e=>({quiz:()=>`${esc(e.q)}<small>${[0,1].map(i=>`${NAME[i]}: ${e.ok[i
  deep:()=>`${esc(e.q)}<small>إجابة ${NAME[e.about]}: ${esc(e.ans)}، توقع ${NAME[1-e.about]}: ${esc(e.guess)} (${['مش مطابقة','قريبة','مطابقة'][e.v]})</small>`,
  card:()=>`${esc(e.text)}<small>${NAME[e.who]}: ${e.ok?(e.kind==='t'?'جاوب':'اتعمل'):'هروب'}${e.note?'، «'+esc(e.note)+'»':''}</small>`,
  mem:()=>`${esc(e.q)}<small>${esc(e.a)}${e.n?'، «'+esc(e.n)+'»':''}</small>`,
+ bus:()=>`${esc(e.q)}<small>${[0,1].map(i=>`${NAME[i]}: ${e.w[i].map((x,j)=>esc(x||'فاضية')+(e.p[i][j]?'':' (لأ)')).join('، ')}`).join('<br>')}</small>`,
+ who:()=>`مين فينا ${esc(e.q)}<small>${[0,1].map(i=>`${NAME[i]} ${i?'قالت':'قال'}: ${NAME[e.pick[i]]}`).join('، ')}</small>`,
+ emo:()=>`${esc(e.q)} ${esc(e.right)}<small>${[0,1].map(i=>`${NAME[i]}: ${e.ok[i]?'صح':'غلط ('+esc(e.pick[i])+')'}`).join('، ')}</small>`,
  verd:()=>`الحُكم على ${NAME[e.to]}: ${esc(e.text)}`})[e.k]?.()||'';
-const flat=e=>[e.q,e.ans,e.guess,e.text,e.note,e.a,e.n,e.cat].filter(Boolean).join(' ');
+const flat=e=>[e.q,e.ans,e.guess,e.text,e.note,e.a,e.n,e.cat,e.right,...(e.w||[]).flat()].filter(Boolean).join(' ');
 const oldSc=e=>e.game==='quiz'&&e.sc.some(x=>x>100)?[0,1].map(i=>{const l=log.filter(x=>x.k==='quiz'&&x.id.split(':')[0]===e.id.split(':')[0]);return l.filter(x=>x.ok[i]).length}):e.sc.map(x=>+x||0);
-const KG={quiz:'quiz',know:'know',card:'cards',mem:'story',verd:'duel',deep:'deep'};
+const KG={quiz:'quiz',know:'know',card:'cards',mem:'story',verd:'duel',deep:'deep',bus:'bus',who:'who',emo:'emo'};
 // ---------- تحليل الأسئلة والإجابات: نبني على إيه، نعدّل إيه، نحذف إيه ----------
 const BANK=()=>({quiz:[...new Set(QUIZ.filter(c=>c.n!=='من كله').flatMap(c=>c.q.map(q=>q.q)))],know:KNOW.map(q=>q.q),deep:DEEP.flat(),cards:[...TRUTH,...DARE]});
 function stats(){const M=new Map,at=(g,q)=>{const k=g+'|'+q;if(!M.has(k))M.set(k,{game:g,q,n:0,up:0,dn:0,ms:[],sk:0,hit:0,tot:0});return M.get(k)};
@@ -513,19 +537,137 @@ function report(){const L=['أرشيف على قلب واحد'],sec=(t,l)=>{if(l
  sec('صراحة وتحدي',log.filter(e=>e.k==='card').map(e=>`${NAME[e.who]}، ${e.text} ${e.ok?'تم':'هروب'}${e.note?'، الإجابة: '+e.note:''}`));
  sec('الذكريات',log.filter(e=>e.k==='mem').map(e=>`${e.q}: ${e.a}${e.n?'، '+e.n:''}`));
  sec('أسئلة معلومات غلط فيها الاتنين',log.filter(e=>e.k==='quiz'&&!e.ok[0]&&!e.ok[1]).map(e=>e.q));
+ sec('مين فينا',log.filter(e=>e.k==='who').map(e=>`${e.q} وليد قال ${NAME[e.pick[0]]}، ومريومة قالت ${NAME[e.pick[1]]}`));
+ sec('أتوبيس كومبليت',log.filter(e=>e.k==='bus').map(e=>`${e.q}: ${[0,1].map(i=>`${NAME[i]} (${e.w[i].map(x=>x||'فاضية').join('، ')})`).join('، ')}`));
+ sec('إيموجي غلط فيها الاتنين',log.filter(e=>e.k==='emo'&&!e.ok[0]&&!e.ok[1]).map(e=>`${e.q} ${e.right}`));
  sec('النتايج',log.filter(e=>e.k==='end').map(e=>`${day(e.t)}، ${GN[e.game]}: ${e.game==='story'?e.stars+' نجوم':`وليد ${oldSc(e)[0]}، مريومة ${oldSc(e)[1]}`}`));return L.join('\n')}
 let html='',sc='',flipTo,shown='';
 function render(){let h;const act=G().game&&ot()&&G().order?.includes(me().pid)&&G().order.includes(ot().pid)&&!ui.edit;
  if(act)try{capture()}catch(e){console.error(e)}
- try{h=act?handoff()+bar()+host()+(G().end?ending()+`${btn('fete','شوف الاحتفال تاني','line')}<div class="row">${btn('start','العبوها تاني','go',G().game)}${btn('quit','لعبة تانية','line')}</div>`:({quiz,know,cards,duel,story,deep})[G().game]()+rateBar()+`<div class="row">${ui.q?btn('quit','أكيد، اقفل اللعبة','go')+btn('noq','كمّل','line'):btn('askq','اخرج من اللعبة','line')}</div>`):(local?handoff():'')+home()}
+ try{h=act?handoff()+bar()+host()+(G().end?ending()+`${btn('fete','شوف الاحتفال تاني','line')}<div class="row">${btn('start','العبوها تاني','go',G().game)}${btn('quit','لعبة تانية','line')}</div>`:({quiz,know,cards,duel,story,deep,bus,tug,who,emo})[G().game]()+rateBar()+`<div class="row">${ui.q?btn('quit','أكيد، اقفل اللعبة','go')+btn('noq','كمّل','line'):btn('askq','اخرج من اللعبة','line')}</div>`):(local?handoff():'')+home()}
  catch(e){console.error(e);h=home()}
  if(act)G().end?party():pop();else window.burstStop?.();
  const s=scene(act);if(s!==sc){sc=s;$('scene').innerHTML=s}$('scene').className=act?'small':'';
- if(h!==html){const f=document.activeElement,id=f&&app.contains(f)&&f.id,v=id&&[f.value,f.selectionStart];html=h;app.innerHTML=h;const e=id&&$(id);if(e){e.value=v[0];e.focus({preventScroll:true});try{e.setSelectionRange(v[1],v[1])}catch{}}}
+ if(h!==html){const f=document.activeElement,id=f&&app.contains(f)&&f.id,v=id&&[f.value,f.selectionStart];html=h;app.innerHTML=h;for(const b of app.querySelectorAll('[data-b]'))b.value=bx().w[b.dataset.b];queueMicrotask(()=>{tickQ();tickB()});const e=id&&$(id);if(e){e.value=v[0];e.focus({preventScroll:true});try{e.setSelectionRange(v[1],v[1])}catch{}}}
  if(act&&inp(me())===undefined){const k=key()+me().pid;if(shownAt.k!==k&&curQ())shownAt={k,t:performance.now()}}
  const scr=act?key()+G().end:ui.log?'log'+ui.log:'home';if(scr!==shown){shown=scr;ui.q=0;scrollTo(0,0)}
- clearTimeout(auto);if(act&&!local&&here&&G().game==='quiz'&&!G().end&&inp(me())&&inp(ot())&&(inp(me()).a>=0||inp(ot()).a>=0)){const k=key();auto=setTimeout(()=>key()===k&&G().game==='quiz'&&A.qnext(),6000)}
+ clearTimeout(auto);if(act&&!local&&here&&G().game==='quiz'&&!G().end&&inp(me())&&inp(ot())&&!setEnd()&&(inp(me()).a>=0||inp(ot()).a>=0)){const k=key();auto=setTimeout(()=>key()===k&&G().game==='quiz'&&A.qnext(),6000)}
  clearTimeout(flipTo);if(act&&G().game==='duel'&&!G().end&&G().st===2&&G().f.length===2&&G().order[G().t]===me().pid)flipTo=setTimeout(()=>{const D=memD(),[a,b]=G().f;D[a]===D[b]?put({f:[],m:{...G().m,[D[a]]:G().t}}):put({f:[],t:1-G().t})},1100)}
+// ---------- ألعاب جديدة: أتوبيس كومبليت، شد الحبل، مين فينا، فك الإيموجي ----------
+const WHO=`بيصحى متأخر أكتر؟
+بيزعل أسرع؟
+بيصالح الأول؟
+عنيد أكتر؟
+بينسى المواعيد؟
+بيضحك في وقت غلط؟
+رومانسي أكتر؟
+بياكل أكل التاني من غير ما يستأذن؟
+بيتأخر في الرد على الرسايل؟
+بيغير أكتر؟
+بيقول "خمس دقايق" ويقعد ساعة؟
+هيعيط في الفرح؟
+بيصرف أكتر؟
+بيطبخ أحسن؟
+بيتوه في الطريق حتى مع الخريطة؟
+موبايله دايمًا فاصل شحن؟
+بيحفظ التواريخ المهمة؟
+بيخاف من الحشرات أكتر؟
+بيسمع نفس الأغنية 100 مرة؟
+ممكن ينام في نص الفيلم؟
+بيقول "مفيش حاجة" وفيه حاجات؟
+بيخطط للمستقبل أكتر؟
+بيعرف يحفظ السر؟
+هيدلّع العيال أكتر؟
+بيكسب في أي نقاش؟
+بيتصور أكتر؟
+بيحب المفاجآت أكتر؟
+قال "بحبك" الأول؟
+بيهتم بالتفاصيل الصغيرة؟
+هيبقى المسؤول عن الريموت؟`.split('\n');
+const EMO=`🐘🔵|الفيل الأزرق|حديقة الحيوان|البحر الأزرق|الجزيرة
+🍯⚫|عسل إسود|قهوة سادة|ليلة سودا|سكر مر
+🚢🧊💔|تيتانيك|القبطان|رحلة الشتا|جزيرة الكنز
+👑🦁|الأسد الملك|ملك الغابة|حديقة الحيوان|قلب الأسد
+🐠🔍🌊|البحث عن نيمو|حورية البحر|الفك المفترس|أعماق البحار
+🚪🚂|باب الحديد|محطة مصر|قطر الصعيد|الباب المفتوح
+🧞🕌🐒|علاء الدين|علي بابا|سندباد|شهرزاد
+👠🎃🕛|سندريلا|الأميرة النايمة|فروزن|الجميلة والوحش
+⚡👓🧙|هاري بوتر|سيد الخواتم|سوبر مان|الساحر الصغير
+🐼🥋|كونغ فو باندا|كاراتيه كيد|الدب الكسلان|النمر الأسود
+👴🎈🏠|فوق (Up)|البيت الطاير|جدو حبيبي|رحلة العمر
+🍎👧🪞|سنو وايت|سندريلا|أليس في بلاد العجايب|ذات الرداء الأحمر
+🐭👨‍🍳🇫🇷|راتاتوي|ميكي ماوس|ستيوارت ليتل|توم وجيري
+🦖🏝️|جوراسيك بارك|جودزيلا|كينج كونج|العصر الجليدي
+🕷️🦸|سبايدر مان|باتمان|آنت مان|سوبر مان
+🐒👩👀🦌|القرد في عين أمه غزال|اللي يخاف من العفريت يطلعله|القط مايحبش إلا خنّاقه|حبيبك يبلعلك الزلط
+🚪💨|الباب اللي يجيلك منه الريح سدّه واستريح|اللي بيته من إزاز|الباب يفوّت جمل|ريح بالك
+🦆👶🏊|ابن الوز عوام|البط مايعرفش يعوم|على قد لحافك|السمكة من راسها
+🐦✋🌳🔟|عصفور في اليد ولا عشرة على الشجرة|الطيور على أشكالها تقع|العصفورة قالتلي|اللي في الإيد مش كفاية
+🤥🚫🦵|الكدب مالوش رجلين|امشي عدل|رجل هنا ورجل هناك|لسانك حصانك
+☝️✋🚫👏|إيد واحدة ماتسقفش|إيدك منك|التكرار بيعلّم|اللي إيده في المية
+👅🐎|لسانك حصانك|الحصان الأسود|كلام خيل|سبق الحصان
+⏰🗡️|الوقت كالسيف|الصبر مفتاح الفرج|كل تأخيرة وفيها خيرة|في التأني السلامة
+🍚🍝🧅🍅|كشري|محشي|فتة|مكرونة بالبشاميل
+🫘🥖🌅|فول وعيش|حواوشي|كبدة|بسبوسة
+🍆🥔🥩🔥|مسقعة|ملوخية|طاجن بامية|شاورما
+🐰🥬🍲|ملوخية بالأرانب|محشي كرنب|حمام محشي|سبانخ
+🥁3️⃣|تلات دقات|بشرة خير|تملي معاك|نور العين
+☀️👁️💡|نور العين|تلات دقات|حبيبي يا ليل|يا طير يا طاير`.split('\n').map(l=>{const[q,...o]=l.split('|');return{q,o}});
+const LET=[...'ابتجحخدرسشصطعفقكلمنهوي'],CATS=['اسم ولد','اسم بنت','حيوان','فاكهة أو خضار','جماد','بلد أو مدينة','أكلة','مهنة'],BUS=40,TUG=8;
+const roll=(L,s,p)=>L[shuf(range(L.length),G().s0+s)[((+G()[p]||0)+G().r)%L.length]];
+const whoQ=()=>roll(WHO,'w','wp'),emoQ=()=>roll(EMO,'e','ep'),busN=()=>roll(range(LET.length*CATS.length),'b','bp'),busL=()=>LET[busN()%LET.length],busC=()=>CATS[busN()/LET.length|0],busQ=()=>`${busC()} بحرف (${busL()})`;
+const NEWP={who:'wp',emo:'ep',bus:'bp'};
+const both=()=>{const a=inp(me()),b=inp(ot());return a!=null&&b!=null&&(G().game!=='tug'||a.end&&b.end)};
+// أتوبيس كومبليت: الكلمة تبدأ بالحرف، ولو كتبتوا نفس الكلمة محدش ياخد نقط، والتاني يقدر يرفض
+const a1=t=>t.trim().replace(/[\u064B-\u065F\u0640]/g,'').replace(/^[أإآٱ]/,'ا');
+const okW=t=>{const x=a1(t||''),l=busL();return x.length>1&&(x[0]===l||x.startsWith('ال')&&x.length>3&&x[2].replace(/[أإآ]/,'ا')===l)};
+const sameW=()=>G().game==='bus'&&norm(inp(me()).w)===norm(inp(ot()).w);
+const busWhy=p=>{const q=p===me()?ot():me(),a=inp(p);return!a.w?'الوقت خلص':!okW(a.w)?'مش بنفس الحرف':sameW()?'مكررة، محدش ياخد نقط':inp(q).rj?`${nm(q)} ${w(q,'رفضها','رفضتها')}`:''};
+const roundPts=()=>{const g=G(),L=[me(),ot()];if(!both())return[0,0];const[a,b]=L.map(inp);
+ if(g.game==='bus')return L.map(p=>busWhy(p)?0:betOf(p));
+ if(g.game==='tug')return[a.n>b.n?1:0,b.n>a.n?1:0];
+ if(g.game==='who')return a===b?[1,1]:[0,0];
+ return[a.p?1:0,b.p?1:0]};
+let B={};const bx=()=>{const k=key()+me().pid;if(B.k!==k)B={k,w:[''],t0:performance.now()};return B};
+function bus(){const a=inp(me()),b=inp(ot());let x=`<p class="muted">سؤال ${G().r%10+1} من 10</p><h2>${busQ()} <small>دون تكرار</small></h2>`;
+ if(!a){bx();x+=`<div class="time"><span id="bsec"></span><div><i id="btb"></i></div></div><label>إجابتك<input id="b0" data-b="0" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="${w(me(),'اكتب','اكتبي')} هنا"></label>${betRow()}${btn('busgo',myBet()?'ابعت الإجابة':w(me(),'اختار','اختاري')+' نقط الرهان الأول','go','',!myBet())}`}
+ else if(!both())x+=`<p class="big say">${esc(a.w)||'الوقت خلص'}</p>${wait(local?`سلّم الموبايل لـ${nm(ot())}.`:`إجابتك اتسجلت. مستنيين ${nm(ot())}.`)}`;
+ else x+=[[me(),a],[ot(),b]].map(([p,v])=>{const y=busWhy(p);return`<div class="ans ${y?'no':''}"><p><b>${nm(p)}: ${esc(v.w)||'فاضية'}</b><small>${w(p,'راهن','راهنت')} بـ${ptsN(betOf(p))}، ${y||'صح! +'+ptsN(betOf(p))}</small></p>${p!==me()&&v.w&&okW(v.w)&&!sameW()?btn('brj',a.rj?'رجّعها':'مش صح'):''}</div>`}).join('')+`<p class="muted">لو إجابة ${nm(ot())} غلط، ${w(me(),'دوس','دوسي')} "مش صح" قبل ما تكمّلوا.</p>`+betNx('gnext');
+ return race()+`<div class="card">${x}</div>`}
+const nxr=t=>btn('gnext',t,'go')+btn('gnext','خلصنا، النتيجة','line','e');
+function busGo(late){const z=bx(),v=z.w[0].trim().slice(0,24);if(inp(me())!=null)return;if(!late&&!v)return $('b0')?.focus();if(!late&&!myBet())return;give({w:v,b:myBet()||freeBets(me())[0]})}
+const tickB=()=>{const e=$('bsec');if(!e)return;const l=BUS-(performance.now()-bx().t0)/1000;e.textContent=Math.max(0,Math.ceil(l));$('btb').style.width=Math.max(0,l/BUS*100)+'%';if(l<=0)busGo(1)};setInterval(tickB,100);
+app.addEventListener('input',e=>{const i=e.target.dataset?.b;if(i!=null)bx().w[i]=e.target.value});
+app.addEventListener('keydown',e=>{if(e.target.dataset?.b==null||e.key!=='Enter')return;e.preventDefault();e.target.blur()});
+// شد الحبل: الاتنين يبدأوا سوا والحبل بيتحرك لايف
+let T={};const tx=()=>{const k=key()+me().pid;if(T.k!==k)T={k,n:0,sent:0};return T};
+const rope=`<div class="rope" aria-hidden="true"><i></i><div id="rope">${'<img alt="" width="64" height="64">'.repeat(2)}<s></s></div></div>`;
+function tug(){const a=inp(me()),b=inp(ot());let x;
+ if(both()){const P=roundPts();x=`<h2>${P[0]===P[1]?'الحبل ماتحركش! تعادل':`${nm(P[0]?me():ot())} ${w(P[0]?me():ot(),'شد','شدّت')} الحبل كله!`}</h2><p class="big say">${nm(me())}: ${a.n} شدة<br>${nm(ot())}: ${b.n} شدة</p>${nxr('شدة كمان')}`}
+ else if(a?.end)x=`<h2>${a.n} شدة!</h2>${wait(local?`سلّم الموبايل لـ${nm(ot())}.`:`مستنيين ${nm(ot())}.`)}`;
+ else if(!a)x=`<h2>شد الحبل</h2><p>${TUG} ثواني، ${w(me(),'دوس','دوسي')} على الزرار بأسرع ما عندك. اللي يدوس أكتر يشد الحبل ناحيته.</p>${btn('tready','جاهز، يلا!','go')}`;
+ else if(!local&&!b)x=`<h2>جاهزين؟</h2>${wait(`مستنيين ${nm(ot())} ${w(ot(),'يدوس','تدوس')} جاهز.`)}`;
+ else x=`${local?'':rope.replace('<img',`<img src="${PIC[me().av]}-face.webp"`).replace(/<img alt/,`<img src="${PIC[ot().av]}-face.webp" alt`)}<p class="big num" id="tsec" style="text-align:center">3</p><button class="pad tap" id="tap" data-tap="1">استعد…</button>`;
+ return steps(G().r)+`<div class="card">${x}</div>`}
+setInterval(()=>{const e=$('tsec');if(!e)return;const z=tx(),now=performance.now();z.t0||=now+3000;const l=(z.t0-now)/1000,left=l+TUG,p=$('tap');
+ if(l>0){e.textContent=Math.ceil(l);return}
+ if(left<=0){give({n:z.n,end:1});return}
+ e.textContent=Math.ceil(left);if(!p.classList.contains('now')){p.classList.add('now');p.textContent='شد!'}
+ const r=$('rope');if(r){const d=z.n-(+inp(ot())?.n||0);r.style.transform=`translateX(${Math.max(-74,Math.min(74,d*5))}px)`}
+ if(!local&&now-z.sent>450){z.sent=now;give({n:z.n,live:1})}},90);
+app.addEventListener('pointerdown',e=>{if(!e.target.closest?.('[data-tap]'))return;const z=tx(),t=performance.now()-(z.t0||Infinity);if(t<0||t>TUG*1000)return;z.n++;$('tap').textContent=z.n;navigator.vibrate?.(8)});
+// مين فينا؟
+function who(){const a=inp(me()),b=inp(ot()),done=both(),bya=v=>[me(),ot()].find(p=>p.av===v);
+ return steps(G().r)+`<div class="card"><p class="muted">مين فينا…</p><h2>${whoQ()}</h2><div class="avs">${[0,1].map(v=>`<button data-a="wpick" data-v="${v}" aria-pressed="${a===v}" ${a!=null?'disabled':''}>${port(v)}<span class="big">${nm(bya(v))}</span></button>`).join('')}</div>${done?`<p class="big say">${a===b?`متفقين! ${nm(bya(a))} طبعًا`:`${nm(me())} ${w(me(),'قال','قالت')} ${nm(bya(a))}، و${nm(ot())} ${w(ot(),'قال','قالت')} ${nm(bya(b))}!`}</p>${a===b?'':'<p class="muted">كل واحد يدافع عن رأيه، والحَكَم سامع.</p>'}${nxr('السؤال اللي بعده')}`:a!=null?wait(`مستنيين ${nm(ot())}.`):''}</div>`}
+// فك الإيموجي
+function emo(){const q=emoQ(),a=inp(me()),b=inp(ot()),done=both(),k=key()+me().pid;if(!a&&Q.k!==k)Q={k,t0:performance.now()};
+ const pt=(p,v)=>`<p>${nm(p)}: ${v.p?'صح! +نقطة':v.a<0?'الوقت خلص':'غلط'}</p>`;
+ return steps(G().r)+`<div class="card"><p class="muted">فيلم، أغنية، مثل، ولا أكلة؟</p>${a?'':`<div class="time"><span id="sec"></span><div><i id="tb"></i></div></div>`}<p class="emo" dir="ltr">${q.q}</p><div class="opts quiz ${done?'done':''}">${shuf(range(4),G().id+G().r).map(i=>`<button data-a="qa" data-v="${i}" aria-pressed="${!!a&&a.a===i}" class="${done&&!i?'right':''}" ${a?'disabled':''}>${q.o[i]}</button>`).join('')}</div>${done?pt(me(),a)+pt(ot(),b)+nxr('اللي بعده'):a?wait(`إجابتك اتسجلت. مستنيين ${nm(ot())}.`):''}</div>`}
+const newSay=()=>{const g=G(),d=both(),P=roundPts(),W=P[0]>P[1]?me():ot(),e=P[0]===P[1];
+ return{bus:d?sameW()&&inp(me()).w?'نفس الكلمة؟! ممنوع التكرار يا حبايب.':e?'الأتوبيس عدّى ومحدش ركب.':`${nm(W)} ${w(W,'لحق','لحقت')} الأتوبيس!`:'الأتوبيس طالع! ركّزوا في الحرف، وممنوع التكرار.',
+ tug:d?e?'ولا سنتي! قوة واحدة.':`عضلات ${nm(W)} دي ولا إيه؟`:'صوابعكم على الزرار، وأنا ماسك نص الحبل.',
+ who:d?e&&P[0]?'اتفقتوا؟ يبقى الحكم نهائي.':'فيه خلاف! الحَكَم جاب الفشار.':'بصراحة ومن غير زعل، مين فيكم؟',
+ emo:d?P[0]&&P[1]?'الاتنين فكّوها! عقول شغالة.':P[0]||P[1]?`${nm(W)} ${w(W,'فكّ','فكّت')} الشفرة!`:'الشفرة غلبتكم انتوا الاتنين.':'بصوا على الإيموجي كويس، الحل قدامكم.'}[g.game]};
 // ---------- الأفعال ----------
 const A={room(){window.joinRoom?.(ui.room||'')},pairy(){window.pairAnswer?.(true)},pairn(){window.pairAnswer?.(false)},fete(){party(1)},log(v){ui.log=v;ui.find='';ui.open=null;render()},back(){ui.log=0;ui.rpt=0;ui.rp='';render()},
 tadd(v){const x=$('task').value.trim();if(!x)return $('task').focus();ui.task=$('task').value='';addTask(x,+v)},
@@ -536,8 +678,12 @@ two(){const o=1-mine.av;local={i:0,p:[{pid:'a',name:mine.name,av:mine.av},{pid:'
 exitlocal(){local=null;sync()},swap(){local.i=1-local.i;ui.err='';ui.verd='';render();scrollTo(0,0)},
 start:v=>start(v),askq(){ui.q=1;render()},noq(){ui.q=0;render()},quit(){ui.q=0;put({game:null,...(G().end?{}:usedQ())})},
 cat:v=>G().ph==='pick'&&put({cat:+v,ph:'go'}),
-qa(v){if(!inp(me()))give({a:+v,p:+v?0:1})},
-qnext(v){const sc={...G().sc};for(const p of[me(),ot()])sc[p.pid]=(sc[p.pid]||0)+(inp(p)?.p?quizQ().v:0);v==='e'||Math.max(...Object.values(sc))>=GOAL?finish(sc,usedQ()):put({sc,r:G().r+1})},
+bet(v){if(!inp(me())&&freeBets(me()).includes(+v)){ui.bet={k:key()+me().pid,v:+v};render()}},
+qa(v){if(inp(me()))return;if(G().game!=='quiz')return give({a:+v,p:+v?0:1});if(myBet())give({a:+v,p:+v?0:1,b:myBet()})},
+qnext(v){if(!inp(me())||!inp(ot()))return;const sc={...G().sc};for(const p of[me(),ot()])sc[p.pid]=quizLive(p);v==='e'?finish(sc,usedQ()):put({sc,ub:nextUb(),r:G().r+1})},
+gnext(v){if(!both())return;const P=roundPts(),g=G(),sc={...g.sc};[me(),ot()].forEach((p,i)=>sc[p.pid]=(+sc[p.pid]||0)+P[i]);
+ const L=[me(),ot()].sort((a,b)=>a.av-b.av),x=g.game==='bus'?{log:{id:g.id+':'+g.r+':b',k:'bus',q:busQ(),w:L.map(p=>[inp(p).w]),p:L.map(p=>[busWhy(p)?0:betOf(p)])}}:{};v==='e'?finish(sc,{...x,...usedQ()}):put({sc,...x,...(g.game==='bus'?{ub:nextUb()}:{}),r:g.r+1})},
+busgo:()=>busGo(),brj(){const a=inp(me());give({...a,rj:a.rj?0:1})},tready:()=>inp(me())==null&&give({n:0,live:1}),wpick:v=>inp(me())==null&&give(+v),
 ans:v=>inp(me())==null&&give(+v),
 deepgo(){const v=draft().trim();if(!v)return $('deep')?.focus();ui.dk='';give(v)},dv(v){if(deepV()==null)put({vd:{k:key(),v:+v}})},dnx(v2){const v=deepV();if(v==null)return;const gs=G().order[1-G().r%2],sc={...G().sc,[gs]:(+G().sc[gs]||0)+v};v2==='e'?finish(sc,usedQ()):put({sc,r:G().r+1})},
 knext(v){const o=G().order,s=o[G().r%2],gs=o[1-G().r%2],sc=inp(by(s))===inp(by(gs))?plus(G().sc,gs):G().sc;v==='e'?finish(sc,usedQ()):put({sc,r:G().r+1})},
