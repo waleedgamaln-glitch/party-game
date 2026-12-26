@@ -47,20 +47,20 @@ window.catActor=sm=>`<g class="kt" data-p="idle" style="--o:200px 208px"><g><ima
 let ax=null,off=false;try{off=localStorage.getItem('party-mute')==='1'}catch{}
 addEventListener('pointerdown',()=>{try{ax||=new(window.AudioContext||window.webkitAudioContext)();if(ax.state!=='running')ax.resume()}catch{}},{capture:true});
 const tone=(f,at,d,g,type='sine',to)=>{if(off||window.inCall||!ax||ax.state!=='running')return;const t=ax.currentTime+at,o=ax.createOscillator(),v=ax.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.008);v.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(v).connect(ax.destination);o.start(t);o.stop(t+d+.02)};
-const S={ding(){tone(2093,0,1.1,.16);tone(4186,0,.5,.07);tone(5588,0,.3,.04)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.34,.12,'triangle'))},lose(){[392,370,349].forEach((f,i)=>tone(f,i*.24,.26,.07,'sawtooth'));tone(330,.72,.75,.07,'sawtooth',262)},tie(){[659,784,988,1319].forEach((f,i)=>tone(f,i*.08,.4,.1,'triangle'))}};
+const S={tock(){tone(420,0,.09,.2,'triangle',170);tone(1500,0,.03,.06)},ding(){tone(2093,0,1.1,.16);tone(4186,0,.5,.07);tone(5588,0,.3,.04)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.34,.12,'triangle'))},lose(){[392,370,349].forEach((f,i)=>tone(f,i*.24,.26,.07,'sawtooth'));tone(330,.72,.75,.07,'sawtooth',262)},tie(){[659,784,988,1319].forEach((f,i)=>tone(f,i*.08,.4,.1,'triangle'))}};
 const sb=document.createElement('button');sb.id='snd';sb.type='button';const sbp=()=>{sb.setAttribute('aria-label',off?'شغّل الصوت':'اكتم الصوت');sb.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${off?'<path d="M17 9l5 6m0-6l-5 6"/>':'<path d="M17 8.500q3 3.500 0 7M19.500 6q5 6 0 12"/>'}</svg>`};sbp();sb.onclick=()=>{off=!off;try{localStorage.setItem('party-mute',off?'1':'0')}catch{}sbp();if(!off)S.ding()};document.body.append(sb);
 // ---------- المخرج: بياخد حالة الجولة ويقرر كل واحد يعمل إيه ----------
 let k='',t0=0,had={},busy={},rev='',cur=null,tm=[];
 let evId='',pull=0;
 const ch=av=>document.querySelector(`#scene .ch[data-av="${av}"]`),set=(e,p)=>{if(e&&e.dataset.p!==p)e.dataset.p=p};
 window.stageMs=()=>Math.round(performance.now()-t0);
-function hit(av){const s=ch(av)?.parentNode,b=s?.querySelector('.bell');if(!b)return;b.classList.remove('hit');b.getBoundingClientRect();b.classList.add('hit');S.ding();navigator.vibrate?.(25)}
+function hit(av){if(document.querySelector('#scene.tb')){S.tock();return navigator.vibrate?.(20)}const s=ch(av)?.parentNode,b=s?.querySelector('.bell');if(!b)return;b.classList.remove('hit');b.getBoundingClientRect();b.classList.add('hit');S.ding();navigator.vibrate?.(25)}
 // حركة سريعة وسط اللعبة، زي كارتين طلعوا زي بعض
 function flash(av,p){busy[av]=1;const e=ch(av);set(e,p);if(p==='cheer')S.ding();else tone(196,0,.3,.08,'triangle',130);tm.push(setTimeout(()=>{busy[av]=0;draw()},1000))}
 window.tugPull=(d,av)=>{const x=Math.max(-16,Math.min(16,d*1.6));if(Math.abs(x-pull)<.4)return;pull=x;tugMe=av;tugPos()};let tugMe=0;
 function tugPos(){const on=cur?.tug&&!cur.done,R=ch(tugMe),L=ch(1-tugMe);for(const e of[R,L])if(e)e.style.transform=on?`translateX(${pull}px)`:'';const r=document.getElementById('tugr');if(!r)return;r.closest('svg').classList.toggle('tugging',!!on);if(!on)return;r.style.transform=`translateX(${pull}px)`;
  const a=pull<-3?'pull':pull>3?'drag':'pull',b=pull>3?'pull':pull<-3?'drag':'pull';if(!busy[1-tugMe])set(L,a);if(!busy[tugMe])set(R,b);const y=p=>p==='pull'?141:150,s=`M112 ${y(a)}L288 ${y(b)}`;for(const i of['tugl','tugm'])document.getElementById(i).setAttribute('d',s)}
-function buzz(av){busy[av]=1;const e=ch(av);set(e,'press');tm.push(setTimeout(()=>hit(av),200),setTimeout(()=>{busy[av]=0;draw()},950))}
+function buzz(av){busy[av]=1;const e=ch(av);set(e,'press');tm.push(setTimeout(()=>hit(av),document.querySelector('#scene.tb')?640:200),setTimeout(()=>{busy[av]=0;draw()},950))}
 // s: {k, end, on لعبة فيها إجابات, P:[{av,in,ms}], done, win:[شخصيات], solo}
 window.stage=s=>{cur=s;if(!s){if(k){k='';clear()}return draw()}
  if(s.k!==k){const first=!k;k=s.k;clear();t0=performance.now();evId=first&&s.ev?s.ev.id:'';pull=0;if(first)for(const p of s.P)had[p.av]=p.in}
