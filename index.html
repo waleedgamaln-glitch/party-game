@@ -80,7 +80,7 @@ ol{margin:0;padding-inline-start:22px}fieldset{border:0;border-top:2px solid var
 </style></head><body>
 
 <div id="scene"></div><main id="app"><h1>على قلب واحد</h1><p>ثواني ونبدأ…</p></main>
-<script src="peerjs.min.js"></script><script src="decks.js"></script><script src="relay.js"></script><script src="link.js"></script><script src="celebrate.js"></script>
+<script src="peerjs.min.js"></script><script src="decks.js"></script><script src="relay.js"></script><script src="link.js"></script><script src="celebrate.js"></script><script src="talk.js"></script>
 <script>{
 // ---------- المحتوى ----------
 const KNOW=`الأكلة اللي ماتتقاومش|محشي|كشري|مشويات|بيتزا
@@ -345,7 +345,7 @@ function hostSay(){const g=G(),a=inp(me()),b=inp(ot()),p=l=>l[(+g.r||0)%l.length
  return g.st?'احكولي أكتر، الحَكَم بيحب الذكريات.':'اكتبوا أحلى ذكرياتكم، والسر في بير.'}
 const host=()=>`<div class="host"><img src="cat-face.webp" width="64" height="64" alt="الحَكَم"><p role="status">${hostSay()}</p></div>`;
 const profile=()=>`<div class="card"><h2>مين ماسك الموبايل؟</h2><div class="avs">${NAME.map((n,i)=>btn('iam',port(i)+`<span class="big">أنا ${n}</span>`,'',i)).join('')}</div></div>`;
-const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 22</p>';
+const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 23</p>';
 function home(){
  if(ui.log&&!ui.edit)return ui.log==='t'||me().av!==0?tasksView():ui.log==='q'?statView():logView();
  if(ui.edit)return`<div class="home"><h1>على قلب واحد</h1><p>ستاشر لعبة ليكم انتوا الاتنين، تكتشفوا بيها قلوبكم قريبة قد إيه.</p></div>${profile()}${VER}`;

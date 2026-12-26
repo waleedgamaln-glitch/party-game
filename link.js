@@ -14,6 +14,8 @@ history.replaceState(null,'','#'+code);
 addEventListener('hashchange',()=>location.reload());
 window.inviteLink=()=>location.href.split(/[?#]/)[0]+'#'+code+(role===null?'':'-'+(1-role));
 const mine={},P=[],C=[];let peer=null,role=null,remote=null,seen=0,conns=new Set(),up=false,timer,missAt=0;
+// قناة الشات والمكالمة: المباشر الأول، ولو مش موجود الطريق الاحتياطي
+window.linkRole=()=>role;window.linkUp=()=>!!remote;window.linkSend=(x,fast)=>{const l=[...conns].filter(c=>c.open),c=l.find(c=>!c.relay)||l[0];if(!c)return false;try{c.send({x},fast);return true}catch{return false}};
 const why=t=>{if(window.linkWhy!==t){window.linkWhy=t;tellC()}};
 const id=r=>'wmparty-'+code+'-'+(r?'m':'w');
 const tellP=()=>P.forEach(f=>f({peers:[{peer:'me',kind:'viewer',sameTab:true,presence:mine},...(remote?[{peer:'other',kind:'viewer',sameTab:false,presence:remote}]:[])]}));
@@ -24,7 +26,7 @@ const send=()=>{const s=JSON.stringify(mine);for(const c of conns)if(c.open)try{
 let rl=null;const relayOff=()=>{rl?.close();rl=null},relayOn=()=>{if(rl||role===null||!window.relay)return;rl=window.relay('room|'+code,code,'r'+role,c=>{if([...conns].some(x=>x.open&&!x.relay))return;wire(c)})};
 function wire(c){conns.add(c);c.t0=Date.now();const gone=()=>{conns.delete(c)};
  c.on('open',()=>{conns.add(c);why('');try{c.send(mine);c.send({arc:window.partyArchive?.()||[]})}catch{}});
- c.on('data',d=>{if(d&&d.hb){if(remote)seen=Date.now();return}if(d&&d.arc){window.onPartyArchive?.(d.arc);return}if(!d||typeof d!=='object'||!d.p||typeof d.p.pid!=='string')return;seen=Date.now();const s=JSON.stringify(d);if(!remote||s!==JSON.stringify(remote)){remote=d;tellP()}});
+ c.on('data',d=>{if(d&&d.hb){if(remote)seen=Date.now();return}if(d&&d.x){if(remote)seen=Date.now();window.onLink?.(d.x);return}if(d&&d.arc){window.onPartyArchive?.(d.arc);return}if(!d||typeof d!=='object'||!d.p||typeof d.p.pid!=='string')return;seen=Date.now();const s=JSON.stringify(d);if(!remote||s!==JSON.stringify(remote)){remote=d;tellP()}});
  c.on('close',gone);c.on('error',gone)}
 function join(){if(peer)peer.destroy();for(const c of conns)if(!c.relay){conns.delete(c);c.close()}
  const p=peer=new Peer(id(role),window.PEER_OPTS||{});
@@ -66,7 +68,7 @@ if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector('link[rel
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.installEvt=e;tellC()});
 addEventListener('appinstalled',()=>{window.installEvt=null;tellC()});
 // أي تحديث ينزل لوحده أول ما اللعبة تتفتح أو ترجع للشاشة، من غير ما يقطع لعبة شغالة
-if(navigator.serviceWorker){const had=!!navigator.serviceWorker.controller;let fresh=false;const go=()=>{if(fresh&&!document.querySelector('.bar'))location.reload()};
+if(navigator.serviceWorker){const had=!!navigator.serviceWorker.controller;let fresh=false;const go=()=>{if(fresh&&!window.inCall&&!document.querySelector('.bar,#chat'))location.reload()};
 navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){r.update().catch(()=>{});go()}})).catch(()=>{});
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){fresh=true;go()}})}
 }
