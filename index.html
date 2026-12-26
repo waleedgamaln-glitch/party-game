@@ -80,7 +80,7 @@ ol{margin:0;padding-inline-start:22px}fieldset{border:0;border-top:2px solid var
 </style></head><body>
 
 <div id="scene"></div><main id="app"><h1>على قلب واحد</h1><p>ثواني ونبدأ…</p></main>
-<script src="peerjs.min.js"></script><script src="decks.js"></script><script src="relay.js"></script><script src="link.js"></script><script src="celebrate.js"></script><script src="talk.js"></script><script src="actors.js"></script><script src="games2.js"></script>
+<script src="peerjs.min.js"></script><script src="decks.js"></script><script src="relay.js"></script><script src="link.js"></script><script src="celebrate.js"></script><script src="talk.js"></script><script src="actors.js"></script><script src="games2.js"></script><script src="cards.js"></script><script src="guess.js"></script>
 <script>{
 // ---------- المحتوى ----------
 const KNOW=`الأكلة اللي ماتتقاومش|محشي|كشري|مشويات|بيتزا
@@ -288,8 +288,8 @@ const key=()=>[G().id,G().r,G().st||0].join(':');
 const inp=p=>p&&p.in&&p.in.k===key()?p.in.val:undefined;
 // قياس الأسئلة نفسها: وقت التفكير والتقييم
 let shownAt={};function ev(o){const e={...o,id:key()+(G().sw?'b':'')+':'+o.k+me().av,by:me().av,game:G().game,q:curQ()};if(!e.q)return;rec(e);me().ev={...me().ev,[o.k]:e}}
-const curQ=()=>{const g=G();return NEWG.includes(g.game)?g.game==='bus'?'':g.qt||'':g.game==='quiz'&&g.ph!=='pick'?quizQ().q:g.game==='know'?knowQ().q:g.game==='deep'?deepQ():g.game==='cards'&&g.ph!=='pick'?deck():''};
-const revealed=()=>{const g=G(),a=inp(me()),b=inp(ot());return!g.end&&(NEWG.includes(g.game)?g.game!=='tug'&&g.game!=='math'&&g.game!=='bus'&&both():g.game==='quiz'?g.ph!=='pick'&&a&&b:g.game==='know'?kDone():g.game==='deep'?deepV()!=null:g.game==='cards'&&g.ph!=='pick')};
+const curQ=()=>{const g=G();return gx()?gx().qs?g.qt||'':'':NEWG.includes(g.game)?g.game==='bus'?'':g.qt||'':g.game==='quiz'&&g.ph!=='pick'?quizQ().q:g.game==='know'?knowQ().q:g.game==='deep'?deepQ():g.game==='cards'&&g.ph!=='pick'?deck():''};
+const revealed=()=>{const g=G(),a=inp(me()),b=inp(ot());return!g.end&&(gx()?!!gx().qs&&gxD()!=null:NEWG.includes(g.game)?g.game!=='tug'&&g.game!=='math'&&g.game!=='bus'&&both():g.game==='quiz'?g.ph!=='pick'&&a&&b:g.game==='know'?kDone():g.game==='deep'?deepV()!=null:g.game==='cards'&&g.ph!=='pick')};
 const rateBar=()=>{if(!revealed())return'';const q=curQ(),d=log.find(e=>e.k==='rate'&&e.id===key()+(G().sw?'b':'')+':rate'+me().av);return`<div class="rate">${d?`<span role="status">${d.up?'تمام، السؤال ده عجبك.':'تمام، السؤال ده مش عاجبك.'}</span>`:`<span>رأيك في السؤال؟</span>${btn('rate','حلو','',1)}${btn('rate','مش حلو','',0)}`}</div>`};
 function give(val){const k=key()+me().pid;if(shownAt.k===k&&['quiz','know','deep'].includes(G().game))ev({k:'time',ms:Math.min(3e5,Math.round(performance.now()-shownAt.t))});me().in={k:key(),val,ms:window.stageMs?.()||0};sync()}
 function start(game){const o=[me().pid,ot().pid].sort();const id=rid();put({id,qt:game==='quiz'||game==='cards'?'':newQ(game,0,{id,st:0}),vd:null,game,z:GX[game]?.init(0)||null,order:Math.random()<.5?o:o.reverse(),r:0,st:0,sc:{},ph:'pick',sw:0,b:'.........',t:0,f:[],m:{},stars:0,end:false,log:null,ub:{}})}
@@ -346,15 +346,15 @@ function hostSay(){const g=G(),a=inp(me()),b=inp(ot()),p=l=>l[(+g.r||0)%l.length
  return g.st?'احكولي أكتر، الحَكَم بيحب الذكريات.':'اكتبوا أحلى ذكرياتكم، والسر في بير.'}
 const host=()=>`<div class="host"><img src="cat-face.webp" width="64" height="64" alt="الحَكَم"><p role="status">${hostSay()}</p></div>`;
 const profile=()=>`<div class="card"><h2>مين ماسك الموبايل؟</h2><div class="avs">${NAME.map((n,i)=>btn('iam',port(i)+`<span class="big">أنا ${n}</span>`,'',i)).join('')}</div></div>`;
-const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 26</p>';
+const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 27</p>';
 function home(){
  if(ui.log&&!ui.edit)return ui.log==='t'||me().av!==0?tasksView():ui.log==='q'?statView():logView();
- if(ui.edit)return`<div class="home"><h1>على قلب واحد</h1><p>24 لعبة ليكم انتوا الاتنين، تكتشفوا بيها قلوبكم قريبة قد إيه.</p></div>${profile()}${VER}`;
+ if(ui.edit)return`<div class="home"><h1>على قلب واحد</h1><p>31 لعبة ليكم انتوا الاتنين، تكتشفوا بيها قلوبكم قريبة قد إيه.</p></div>${profile()}${VER}`;
  const o=ot(),ok=o&&(local||here),dg=dailyGame(IDS);let top;
  if(ok){const W=G().wins||{},a=W[me().pid]||0,b=W[o.pid]||0;top=`<div class="home"><h1>${nm(me())} و${nm(o)}</h1><p>${a+b&&o.av!==me().av?`الفوز لحد دلوقتي: ${nm(me())} ${+a}، ${nm(o)} ${+b}.`:o.av===me().av?'انتوا الاتنين اخترتوا نفس الشخصية. حد فيكم يدوس بدّل الشخصية.':'الاتنين هنا. اختاروا لعبة وهتفتح عندكم انتوا الاتنين.'}</p></div>`}
  else top=`<div class="home"><h1>أهلًا ${nm(mine)}</h1><p role="status">${window.linkMsg||(net==='on'?`مستنيين ${nm(null)}. اللعبة هتفتح لوحدها أول ما ${w({av:1-mine.av},'يدخل','تدخل')}.`:'بنوصّل الموبايلين…')}</p></div>
  <div class="card"><h2>عشان تلعبوا من موبايلين</h2>${window.linkWhy==='net'?`<p role="alert"><b>${nm(null)} على نفس الكود، بس الشبكة مانعة الربط المباشر. بنجرّب طريق تاني، استنوا شوية واللعبة مفتوحة عند الاتنين.</b></p>`:''}${window.pairAsk?.()?`<div class="ask" role="alert"><p><b>فيه موبايل كتب الكود بتاعك. ${w({av:1-mine.av},'ده','دي')} ${nm(null)}؟</b></p><div class="row">${btn('pairy','أيوه، '+w({av:1-mine.av},'دخّله','دخّلها'),'go')}${btn('pairn','لأ')}</div></div>`:''}<p>قول الكود ده لـ${nm(null)}، ${w({av:1-mine.av},'يكتبه على موبايله','تكتبه على موبايلها')} مرة واحدة بس، واللعبة مفتوحة عندكم انتوا الاتنين.</p><p class="code" dir="ltr" aria-label="كود الغرفة">${(window.roomCode?.()||'')}</p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('يلا نلعب «على قلب واحد»! '+inviteLink())}">ابعت اللينك على واتساب</a>${btn('copy',ui.cp||'انسخ اللينك')}<label>أو اكتب الكود اللي عند ${nm(null)}<input id="room" dir="ltr" inputmode="numeric" autocomplete="off" maxlength="4" value="${esc(ui.room)}" placeholder="4 أرقام"></label>${window.pairMsg?`<p role="status"><b>${window.pairMsg}</b></p>`:''}${btn('room','وصّلني','go')}${btn('two','العبوا على موبايل واحد دلوقتي','')}</div>`;
- return top+levelCard(log,IDS,GN)+`<h2>ورق ودومينو وتحديات</h2><div class="games g2">${Object.entries(GX).map(([k,x])=>`<button data-a="start" data-v="${k}" style="--c:${x.c}" class="${dg===k?'dly':''}" ${ok?'':'disabled'}><svg viewBox="0 0 170 84" aria-hidden="true">${x.art}</svg><span class="big">${x.n} <em>${dg===k?'⭐ النهارده':'جديد'}</em></span><span>${x.d}</span></button>`).join('')}</div><h2>أسئلة وضحك وقلوب</h2><div class="games">${NAMES.map((n,i)=>`<button data-a="start" data-v="${n[0]}" class="${dg===n[0]?'dly':''}" ${ok?'':'disabled'}><svg viewBox="0 0 170 84" aria-hidden="true">${ART[i]}</svg><span class="big">${n[1]}${dg===n[0]?' <em>⭐ النهارده</em>':''}</span><span>${n[2]}</span></button>`).join('')}</div><p class="muted">إجابات الألعاب بتتحفظ في الأرشيف.</p>${VER}<div class="row">${local?btn('exitlocal','رجوع للعب من موبايلين','line'):btn('edit','بدّل الشخصية','line')}${btn('log',`الواجبات${tasks.some(t=>!t.del&&!t.done)?` (${tasks.filter(t=>!t.del&&!t.done).length})`:''}`,'line','t')}${me().av===0?btn('log','الأرشيف','line','a'):''}${window.installEvt?btn('install','ثبّت اللعبة على الموبايل','go'):''}</div>`}
+ return top+levelCard(log,IDS,GN)+`<h2>تخمين وورق وتحديات</h2><div class="games g2">${Object.entries(GX).map(([k,x])=>`<button data-a="start" data-v="${k}" style="--c:${x.c}" class="${dg===k?'dly':''}" ${ok?'':'disabled'}><svg viewBox="0 0 170 84" aria-hidden="true">${x.art}</svg><span class="big">${x.n} ${dg===k||x.fresh?`<em>${dg===k?'⭐ النهارده':'جديد'}</em>`:''}</span><span>${x.d}</span></button>`).join('')}</div><h2>أسئلة وضحك وقلوب</h2><div class="games">${NAMES.map((n,i)=>`<button data-a="start" data-v="${n[0]}" class="${dg===n[0]?'dly':''}" ${ok?'':'disabled'}><svg viewBox="0 0 170 84" aria-hidden="true">${ART[i]}</svg><span class="big">${n[1]}${dg===n[0]?' <em>⭐ النهارده</em>':''}</span><span>${n[2]}</span></button>`).join('')}</div><p class="muted">إجابات الألعاب بتتحفظ في الأرشيف.</p>${VER}<div class="row">${local?btn('exitlocal','رجوع للعب من موبايلين','line'):btn('edit','بدّل الشخصية','line')}${btn('log',`الواجبات${tasks.some(t=>!t.del&&!t.done)?` (${tasks.filter(t=>!t.del&&!t.done).length})`:''}`,'line','t')}${me().av===0?btn('log','الأرشيف','line','a'):''}${window.installEvt?btn('install','ثبّت اللعبة على الموبايل','go'):''}</div>`}
 const handoff=()=>local?`<div class="row">${btn('swap',`الموبايل مع ${nm(me())}. سلّمه لـ${nm(ot())}`,'line')}</div>`:'';
 function bar(){const s=G().sc||{};return`<div class="bar"><div class="who">${fsvg(me().av)}<span>${nm(me())}</span></div><span class="big">${['quiz','bus'].includes(G().game)?quizLive(me())+' : '+quizLive(ot()):+(s[me().pid]||0)+' : '+(+(s[ot().pid]||0))}</span><div class="who ${local||here?'':'off'}">${fsvg(ot().av)}<span>${nm(ot())}</span></div></div>${!local&&!here?wait(`${nm(ot())} مش على الخط دلوقتي. اللعبة محفوظة ومستنية.`):''}`}
 // الجولات مفتوحة: اللعبة بتكمل لحد ما حد يدوس "خلصنا"
@@ -367,13 +367,13 @@ const GK={quiz:'quiz',know:'know',deep:'deep',cards:'card',who:'who',emo:'emo',b
 const asked=game=>{const m=new Map;for(const e of log)if(e.k==='skip'?e.game===game:e.k==='gen'?e.game===game:e.k===GK[game])m.set(e.k==='card'?e.text:e.q,e.t);return m};
 const fresh=(game,L,seed,alt)=>{const m=asked(game),n=G().qt,u=L.filter(q=>!m.has(q)&&q!==n);if(u.length)return shuf(u,seed)[0];const v=alt?.filter(q=>!m.has(q)&&q!==n);if(v?.length)return shuf(v,seed)[0];const o=L.filter(q=>q!==n).sort((a,b)=>(m.get(a)||0)-(m.get(b)||0));return o[0]||L[0]};
 const GX=window.GX,gx=()=>GX[G().game];
-const cx=()=>{const p=G().order.map(by);return{z:G().z,i:p[0]===me()?0:1,p,A:p.map(inp),nm,w,btn,wait,esc,fsvg,key:key(),ui,local:!!local}};
+const cx=()=>{const p=G().order.map(by);return{z:G().z,i:p[0]===me()?0:1,p,A:p.map(inp),q:G().qt||'',nm,w,btn,wait,esc,fsvg,key:key(),ui,local:!!local}};
 const gxD=()=>{const X=gx();return X?X.done(cx()):null};
 function gxView(){const c=cx(),d=gxD(),g=G();return steps(g.r)+`<div class="card gx">${d?`<h2>${d.w<0?'تعادل!':`${nm(c.p[d.w])} ${w(c.p[d.w],'كسب','كسبت')} الدور!`}</h2>`:''}${gx().view(c,d)}${d?btn('gxn','دور كمان','go')+btn('gxn','خلصنا، النتيجة','line','e'):''}</div>`}
 setInterval(()=>{if(G().game==='color'&&document.getElementById('ct'))window.colorTick(key()+cx().i,give)},90);
 const newQ=(game,r,x={})=>{const s=(x.id||G().id)+':'+r+':'+(x.st??G().st??0),f=(L,alt)=>fresh(game,L,s,alt);
  if(game==='quiz'){const c=x.cat??G().cat;return c==null?'':f(QUIZ[c].q.map(q=>q.q),QUIZ.at(-1).q.map(q=>q.q))}
- if(game==='know')return f(KNOW.map(q=>q.q));if(game==='deep')return f(DEEP[dT(r)],DEEP.flat());if(game==='cards')return f(x.kind==='t'?TRUTH:DARE);
+ if(GX[game]?.qs)return f(GX[game].qs);if(game==='know')return f(KNOW.map(q=>q.q));if(game==='deep')return f(DEEP[dT(r)],DEEP.flat());if(game==='cards')return f(x.kind==='t'?TRUTH:DARE);
  if(game==='who')return f(WHO);if(game==='emo')return f(EMO.map(q=>q.q));if(game==='bus')return f(CATS.flatMap(c=>LET.map(l=>`${c} بحرف (${l})`)));
  if(game==='rather')return f(RATH);if(game==='tf')return f(TF.map(q=>q.q));if(game==='prov')return f(PROV.map(q=>q.q));if(game==='mind')return f(MIND);if(game==='draw')return f(DRAW);return''};
 const next=(x={})=>{const r=G().r+1;return{...x,r,...(gx()?{z:gx().init(r)}:{}),st:G().game==='duel'?G().st:0,qt:newQ(G().game,r,{st:0})}};
@@ -477,7 +477,7 @@ let feted='';try{feted=localStorage.getItem('party-cel')||''}catch{}
 function party(again){const g=G(),s=g.sc||{},a=me(),b=ot(),A=s[a.pid]||0,B=s[b.pid]||0;if(!again){if(feted===g.id)return;feted=g.id;try{localStorage.setItem('party-cel',feted)}catch{}}
  const all=g.game==='story'||A===B,W=A>B?a:b;window.burstStop?.();window.celebrate?.({tie:A===B&&!['story','who','mind','draw'].includes(g.game),n:+g.celeb||0,av:all?[1,0]:[W.av],name:all?'وليد ومريومة':W.name,pics:PIC.map(p=>p+'-cheer.webp')})}
 // مين كسب السؤال ده؟ null لو لسه أو محدش جاوب صح
-function roundWin(){const g=G(),a=me(),b=ot(),x=inp(a),y=inp(b),o=g.order;if(gx()){const d=gxD();return d?d.w<0?[a,b]:[by(o[d.w])]:null}
+function roundWin(){const g=G(),a=me(),b=ot(),x=inp(a),y=inp(b),o=g.order;if(gx()){const d=gxD();return d?d.w<0?(gx().qs&&!d.pts[0]?[]:[a,b]):[by(o[d.w])]:null}
  if(g.game==='quiz'&&g.ph!=='pick'&&x&&y)return x.p&&y.p?[a,b]:x.p?[a]:y.p?[b]:null;
  if(g.game==='know'&&kDone())return kEq()?[by(o[g.r%2])===a?b:a]:null;
  if(g.game==='deep')return deepV()>0?[by(o[1-g.r%2])]:null;
@@ -494,7 +494,7 @@ function acting(){const g=G(),a=me(),b=ot(),x=inp(a),y=inp(b),P=[a,b].map(p=>({a
   if(g.st===0&&xoW(g.b)==null)s.turn=av(g.t);if(g.st===0){const n=9-g.b.split('.').length+1;if(n)s.ev={id:'x'+n,av:av(1-g.t),t:'press'};s.hot=xoW(g.b)==null&&LN.some(l=>{const c=l.map(i=>g.b[i]).sort().join('');return c==='.00'||c==='.11'})}
   if(g.st===1){s.on=true;for(const p of s.P){const v=inp([a,b].find(q=>(q.av===1?1:0)===p.av));p.ms=v?avg(v):0}}
   if(g.st===2&&!memW().done){s.turn=av(g.t);if(g.f.length===2){const D=memD();s.ev={id:g.f.join()+Object.keys(g.m).length+g.t,av:av(g.t),t:D[g.f[0]]===D[g.f[1]]?'cheer':'sad'}}}}
- if(gx()){const c=cx(),X=gx(),av=i=>c.p[i].av===1?1:0,e=X.ev?.(c);s.on=!!X.on;if(!X.done(c)){if(X.turn)s.turn=av(X.turn(c));s.hot=!!X.hot?.(c)}if(e&&e.t)s.ev={id:'g'+e.id,av:av(e.i),t:e.t};s.solo=true}
+ if(gx()){const c=cx(),X=gx(),av=i=>c.p[i].av===1?1:0,e=X.ev?.(c);s.on=!!X.on;if(!X.done(c)){const T=X.turn?.(c);if(T>=0)s.turn=av(T);s.hot=!!X.hot?.(c)}if(e&&e.t)s.ev={id:'g'+e.id,av:av(e.i),t:e.t};s.solo=true}
  if(g.game==='tug'){s.on=!(x&&y);s.solo=true;s.tug=local?!!x&&!x.end:!!(x&&y)&&!both()}
  const w=roundWin();s.done=!!w||(g.game==='quiz'?s.on&&!!x&&!!y:g.game==='know'?kDone():g.game==='deep'?deepV()!=null:NEWG.includes(g.game)&&both());s.win=(w||[]).map(p=>p.av===1?1:0);if(g.game==='know'&&s.done&&!w)s.win=[];return s}
 function pop(){const g=G();let p,k=key();if(g.end)return;p=roundWin();
@@ -512,6 +512,7 @@ function capture(){const g=G(),a=me(),b=ot();if(a.av===b.av)return;const id=g.id
  if(g.game==='deep'){const v=deepV();if(v!=null){const s=by(g.order[g.r%2]);rec({id:id+'d',k:'deep',about:s.av,q:deepQ(),ans:txt(s),guess:txt(s===a?b:a),v})}}
  if(g.game==='emo'&&both())rec({id:id+'e',k:'emo',q:emoQ().q,right:emoQ().o[0],pick:[W,Y].map(v=>v.a<0?'الوقت خلص':emoQ().o[v.a]),ok:[!!W.p,!!Y.p]});
  if(both()&&['rather','tf','prov','mind','draw'].includes(g.game)){const gm=g.game,tx=v=>gm==='rather'?g.qt.split('|')[v.a]:gm==='mind'?v.w:v.a<0?'الوقت خلص':gm==='tf'?(v.a?'صح':'غلط'):gm==='prov'?prQ().o[v.a]:'';rec({id:id+'g',k:'gen',game:gm,q:g.qt,l:gm==='draw'?[(drawer()===a?y:x).ok?'اتعرفت':'ماتعرفتش']:[tx(W),tx(Y)]})}
+ if(gx()?.qs&&gxD())rec({id:id+'g',k:'gen',game:g.game,q:g.qt,l:gx().rec(cx())});
  if(g.game==='who'&&both())rec({id:id+'w',k:'who',q:whoQ(),pick:[W,Y]});
  if(g.game==='story'&&g.st){const s=stages()[g.r],t=inp(s?.by===a?b:a)||[];if(s&&t.includes('a'))rec({id:id+'m',k:'mem',by:s.by.av,q:s.m.q,a:s.m.a,n:s.m.n,tries:t.length})}}
 const pct=(l,f)=>l.length?Math.round(l.filter(f).length*100/l.length):null;
@@ -539,7 +540,7 @@ const flat=e=>[e.q,e.ans,e.guess,e.text,e.note,e.a,e.n,e.cat,e.right,...(e.w||[]
 const oldSc=e=>e.game==='quiz'&&e.sc.some(x=>x>100)?[0,1].map(i=>{const l=log.filter(x=>x.k==='quiz'&&x.id.split(':')[0]===e.id.split(':')[0]);return l.filter(x=>x.ok[i]).length}):e.sc.map(x=>+x||0);
 const KG={quiz:'quiz',know:'know',card:'cards',mem:'story',verd:'duel',deep:'deep',bus:'bus',who:'who',emo:'emo'};
 // ---------- تحليل الأسئلة والإجابات: نبني على إيه، نعدّل إيه، نحذف إيه ----------
-const BANK=()=>({quiz:[...new Set(QUIZ.filter(c=>c.n!=='من كله').flatMap(c=>c.q.map(q=>q.q)))],know:KNOW.map(q=>q.q),deep:DEEP.flat(),cards:[...TRUTH,...DARE],who:WHO,rather:RATH,mind:MIND,emo:EMO.map(q=>q.q),tf:TF.map(q=>q.q),prov:PROV.map(q=>q.q),draw:DRAW});const qs=q=>q.replace('|',' ولا ');
+const BANK=()=>({quiz:[...new Set(QUIZ.filter(c=>c.n!=='من كله').flatMap(c=>c.q.map(q=>q.q)))],know:KNOW.map(q=>q.q),deep:DEEP.flat(),cards:[...TRUTH,...DARE],who:WHO,rather:RATH,mind:MIND,emo:EMO.map(q=>q.q),tf:TF.map(q=>q.q),prov:PROV.map(q=>q.q),draw:DRAW,...Object.fromEntries(Object.entries(GX).filter(([,x])=>x.qs).map(([k,x])=>[k,x.qs]))});const qs=q=>q.replace('|',' ولا ');
 function stats(){const M=new Map,at=(g,q)=>{const k=g+'|'+q;if(!M.has(k))M.set(k,{game:g,q,n:0,up:0,dn:0,ms:[],sk:0,hit:0,tot:0});return M.get(k)};
  for(const e of log){if(e.k==='quiz'){const x=at('quiz',e.q);x.n++;x.tot+=2;x.hit+=!!e.ok[0]+!!e.ok[1]}
   else if(e.k==='know'||e.k==='deep'){const x=at(e.k,e.q);x.n++;x.tot++;x.hit+=hit(e)}
