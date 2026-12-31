@@ -4,6 +4,8 @@ const store='boat-room';
 // كود الغرفة 10 أرقام سهل يتكتب. الأكواد القديمة الطويلة بتتحول لنفس الرقم عند الاتنين
 const short=c=>{if(!c||/^\d{10}$/.test(c))return c;const h=s=>{for(const x of c)s=Math.imul(s^x.charCodeAt(0),16777619)>>>0;return String(s%1e5).padStart(5,'0')};return h(2166136261)+h(40389)};
 // لينك الدعوة: كود الغرفة وبعده شخصية اللي هيفتحه، فيدخل على طول
+// لينك الصور: الكود بيتحفظ ويتشال من العنوان قبل ما نقرا كود الغرفة
+{const m=location.hash.match(/^#ph=([A-Za-z0-9-]{16,24})$/);if(m){try{localStorage.setItem('party-photo-code',m[1].toUpperCase().replace(/[^A-Z0-9]/g,''))}catch{}history.replaceState(null,'',location.pathname+location.search)}}
 const inv=location.hash.slice(1).match(/^([a-z0-9]{10,40})(?:-([01]))?$/);let code=inv?inv[1]:'',had='';
 try{had=short(localStorage.getItem(store)||'')}catch{}
 try{code||=localStorage.getItem(store)||''}catch{}
