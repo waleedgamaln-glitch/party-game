@@ -17,7 +17,7 @@ const cf=c=>c>=104?paper(17,23,'#ffd23c',txt(0,5,14,'#22093f','🃏')):(x=>paper
 const back=(f='#a51d45')=>paper(17,23,f,`<rect x="-6" y="-9" width="12" height="18" rx="1.500" fill="none" stroke="#fff" stroke-width="1.200"/><path d="M0-6l4 6-4 6-4-6z" fill="#fff" opacity=".7"/>`);
 const skf=x=>{const s=({S:'هات',K:'كعب',B:'بصرة'})[x],f=s?'#e6dcff':x==='0'||x==='-1'?'#d6ffe9':x==='25'||x==='20'?'#ffd9df':'#fff';return paper(17,23,f,txt(0,4,s?6.500:10,'#1b1030',s||(x==='20'?'+20':x)))};
 const num=(x,y,n)=>g(x,y,`<circle r="8" fill="#ffe14a" stroke="#22093f" stroke-width="1.500"/>${txt(0,3.800,10.500,'#22093f',n)}`);
-const tok=(av,s=20)=>`<ellipse cx="0" cy="1.500" rx="${s*.52}" ry="${s*.3}" fill="#0006"/><ellipse rx="${s*.5}" ry="${s*.29}" fill="${av?'#ff7ac8':'#ffe14a'}" stroke="#22093f" stroke-width=".8"/><image href="${av?'maryouma':'waleed'}-face.webp" x="${-s*.46}" y="${-s*.82}" width="${s*.92}" height="${s*.92}"/>`;
+const tok=(av,s=20)=>`<ellipse cx="0" cy="1.500" rx="${s*.52}" ry="${s*.3}" fill="#0006"/><ellipse rx="${s*.5}" ry="${s*.29}" fill="${av?'#ff7ac8':'#ffe14a'}" stroke="#22093f" stroke-width=".8"/><image href="${av?'maryouma':'waleed'}${window.fit||''}-face.webp" x="${-s*.46}" y="${-s*.82}" width="${s*.92}" height="${s*.92}"/>`;
 const disc=(p,r)=>`<circle r="${r}" fill="${p?'#ff5d8f':'#ffe14a'}" stroke="${p?'#b3154c':'#b8860b'}" stroke-width="1.200"/><circle r="${r*.58}" fill="none" stroke="${p?'#ffb7cf':'#fff6c8'}" stroke-width="1"/>`;
 const pile=(x,y,n,h,m=5)=>R(Math.min(m,Math.ceil(n/6))).map(k=>g(x,y-k*1.600,h,'scale(1 .8)')).join('');
 // ورق في الإيد: مروحة ضهرها لينا

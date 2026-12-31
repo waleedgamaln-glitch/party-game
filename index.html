@@ -292,15 +292,15 @@ const curQ=()=>{const g=G();return gx()?gx().qs?g.qt||'':'':NEWG.includes(g.game
 const revealed=()=>{const g=G(),a=inp(me()),b=inp(ot());return!g.end&&(gx()?!!gx().qs&&gxD()!=null:NEWG.includes(g.game)?g.game!=='tug'&&g.game!=='math'&&g.game!=='bus'&&both():g.game==='quiz'?g.ph!=='pick'&&a&&b:g.game==='know'?kDone():g.game==='deep'?deepV()!=null:g.game==='cards'&&g.ph!=='pick')};
 const rateBar=()=>{if(!revealed())return'';const q=curQ(),d=log.find(e=>e.k==='rate'&&e.id===key()+(G().sw?'b':'')+':rate'+me().av);return`<div class="rate">${d?`<span role="status">${d.up?'تمام، السؤال ده عجبك.':'تمام، السؤال ده مش عاجبك.'}</span>`:`<span>رأيك في السؤال؟</span>${btn('rate','حلو','',1)}${btn('rate','مش حلو','',0)}`}</div>`};
 function give(val){const k=key()+me().pid;if(shownAt.k===k&&['quiz','know','deep'].includes(G().game))ev({k:'time',ms:Math.min(3e5,Math.round(performance.now()-shownAt.t))});me().in={k:key(),val,ms:window.stageMs?.()||0};sync()}
-function start(game){const o=[me().pid,ot().pid].sort();const id=rid();put({id,qt:game==='quiz'||game==='cards'?'':newQ(game,0,{id,st:0}),vd:null,game,z:GX[game]?.init(0)||null,order:Math.random()<.5?o:o.reverse(),r:0,st:0,sc:{},ph:'pick',sw:0,b:'.........',t:0,f:[],m:{},stars:0,end:false,log:null,ub:{}})}
+function start(game){const o=[me().pid,ot().pid].sort();const id=rid();put({id,fit:((+G().fit||0)+1)%3,qt:game==='quiz'||game==='cards'?'':newQ(game,0,{id,st:0}),vd:null,game,z:GX[game]?.init(0)||null,order:Math.random()<.5?o:o.reverse(),r:0,st:0,sc:{},ph:'pick',sw:0,b:'.........',t:0,f:[],m:{},stars:0,end:false,log:null,ub:{}})}
 const plus=(sc,pid)=>pid?{...sc,[pid]:(sc[pid]||0)+1}:sc;
 function finish(sc,x={}){x={n:G().r+1,...x};const[a,b]=G().order,A=sc[a]||0,B=sc[b]||0;put({sc,end:true,celeb:(+G().celeb||0)+1,wins:A===B?G().wins:plus(G().wins,A>B?a:b),...x})}
 // ---------- الرسم ----------
 const eye=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.12}" fill="#fff"/><circle cx="${x}" cy="${y+.4}" r="${r*.78}" fill="url(#ge)"/><circle cx="${x-r*.28}" cy="${y-r*.32}" r="${r*.3}" fill="#fff"/><circle cx="${x+r*.3}" cy="${y+r*.38}" r="${r*.14}" fill="#fff"/>`;
 const PIC=['waleed','maryouma'];
-const face=av=>`<image href="${PIC[+av===1?1:0]}-face.webp" width="64" height="64"/>`;
+const face=av=>`<image href="${PIC[+av===1?1:0]}${window.fit||''}-face.webp" width="64" height="64"/>`;
 const fsvg=av=>`<svg viewBox="0 0 64 64" aria-hidden="true">${face(av)}</svg>`;
-const port=av=>`<img src="${PIC[av]}.webp" width="640" height="760" alt="">`;
+const port=av=>`<img src="${PIC[av]}${window.fit||''}.webp" width="640" height="760" alt="">`;
 const NAME=['وليد','مريومة'];
 const seat=(p,x,col,sm)=>`<g transform="translate(${x} 92)">${p?actor(p.av===1?1:0,sm,x<200)+actorFx():`<g fill="#ffffff22" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 6"><path d="M-2 102q0-38 34-38t34 38z"/><circle cx="32" cy="32" r="25"/></g>`}<path d="M-14 100h92l-9 90H-5z" fill="${p?col:'#54298c'}"/><path d="M-14 100h92l-2 14h-88z" fill="#fff" opacity=".45"/>${p?bell():''}</g>`;
 const CAT=sm=>`${catActor(sm)}<path d="M138 192h124l-9 74H147z" fill="#4b1690"/><path d="M147 214h106l-5 52h-96z" fill="#350c6b"/><rect x="132" y="184" width="136" height="13" rx="4" fill="#ffd35c"/><rect x="132" y="184" width="136" height="5" rx="2.500" fill="#fff3c4"/><path d="M200 216l5 11 12 1.500-9 8 2.500 12-10.500-6-10.500 6 2.500-12-9-8 12-1.500z" fill="#ffd35c"/>`;
@@ -350,7 +350,7 @@ function hostSay(){const g=G(),a=inp(me()),b=inp(ot()),p=l=>l[(+g.r||0)%l.length
  return g.st?'احكولي أكتر، الحَكَم بيحب الذكريات.':'اكتبوا أحلى ذكرياتكم، والسر في بير.'}
 const host=()=>`<div class="host"><img src="cat-face.webp" width="64" height="64" alt="الحَكَم"><p role="status">${hostSay()}</p></div>`;
 const profile=()=>`<div class="card"><h2>مين ماسك الموبايل؟</h2><div class="avs">${NAME.map((n,i)=>btn('iam',port(i)+`<span class="big">أنا ${n}</span>`,'',i)).join('')}</div></div>`;
-const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 35</p>';
+const VER='<p class="ver"><img src="pink-192.png" alt="" width="44" height="44">على قلب واحد، نسخة 36</p>';
 function home(){
  if(ui.log&&!ui.edit)return ui.log==='t'||me().av!==0?tasksView():ui.log==='q'?statView():logView();
  if(ui.edit)return`<div class="home"><h1>على قلب واحد</h1><p>36 لعبة ليكم انتوا الاتنين، تكتشفوا بيها قلوبكم قريبة قد إيه.</p></div>${profile()}${VER}`;
@@ -489,7 +489,7 @@ function pad(){const z=rx();if(z.s===''){z.s='wait';z.to=setTimeout(()=>{z.s='no
 const mm=()=>local?(me().mems||=range(3).map(i=>({q:IDEAS[i+(local.i?3:0)],a:'',b:'',c:'',n:''}))):mems;
 let feted='';try{feted=localStorage.getItem('party-cel')||''}catch{}
 function party(again){const g=G(),s=g.sc||{},a=me(),b=ot(),A=s[a.pid]||0,B=s[b.pid]||0;if(!again){if(feted===g.id)return;feted=g.id;try{localStorage.setItem('party-cel',feted)}catch{}}
- const all=g.game==='story'||A===B,W=A>B?a:b;window.burstStop?.();window.celebrate?.({tie:A===B&&!['story','who','mind','draw'].includes(g.game),n:+g.celeb||0,av:all?[1,0]:[W.av],name:all?'وليد ومريومة':W.name,pics:PIC.map(p=>p+'-cheer.webp')})}
+ const all=g.game==='story'||A===B,W=A>B?a:b;window.burstStop?.();window.celebrate?.({tie:A===B&&!['story','who','mind','draw'].includes(g.game),n:+g.celeb||0,av:all?[1,0]:[W.av],name:all?'وليد ومريومة':W.name,pics:PIC.map(p=>p+(window.fit||'')+'-cheer.webp')})}
 // مين كسب السؤال ده؟ null لو لسه أو محدش جاوب صح
 function roundWin(){const g=G(),a=me(),b=ot(),x=inp(a),y=inp(b),o=g.order;if(gx()){const d=gxD();return d?d.co?d.win?[a,b]:[]:d.w<0?(gx().qs&&!d.pts[0]?[]:[a,b]):[by(o[d.w])]:null}
  if(g.game==='quiz'&&g.ph!=='pick'&&x&&y)return x.p&&y.p?[a,b]:x.p?[a]:y.p?[b]:null;
@@ -515,7 +515,7 @@ function pop(){const g=G();let p,k=key();if(g.end)return;p=roundWin();
  if(!p&&g.game==='cards'&&g.log?.ok&&g.ph==='pick'){p=[me(),ot()].filter(q=>q.av===g.log.who);k=g.log.id}
  if(!p?.length||popped===k){if(ui.bk&&ui.bk!==key()){ui.bk='';window.burstStop?.()}return}popped=k;ui.bk=key();try{sessionStorage.setItem('party-pop',k)}catch{}
  let h=0;for(const c of String(g.id))h=(h*31+c.charCodeAt(0))%420;
- const later=ui.bk;setTimeout(()=>{if(ui.bk===later&&G().game&&key()===later||g.game==='cards')window.burst?.({w:g.game==='deep'&&deepV()===1?'قريبة يا':'',n:h+(+g.r||0)+(g.game==='duel'?+g.st||0:0),av:p.length>1?[0,1]:[p[0].av],name:p[0].name,pics:PIC.map(x=>x+'-cheer.webp')})},1050)}
+ const later=ui.bk;setTimeout(()=>{if(ui.bk===later&&G().game&&key()===later||g.game==='cards')window.burst?.({w:g.game==='deep'&&deepV()===1?'قريبة يا':'',n:h+(+g.r||0)+(g.game==='duel'?+g.st||0:0),av:p.length>1?[0,1]:[p[0].av],name:p[0].name,pics:PIC.map(x=>x+(window.fit||'')+'-cheer.webp')})},1050)}
 function capture(){const g=G(),a=me(),b=ot();if(a.av===b.av)return;const id=g.id+':'+g.r+':',x=inp(a),y=inp(b),W=a.av?y:x,Y=a.av?x:y;
  if(g.log&&Object.hasOwn(KO,g.log.k))rec(g.log);
  for(const e of Object.values(b.ev||{}))if(e&&typeof e.id==='string'&&(e.k==='rate'||e.k==='time')&&KO[e.k](e))rec(e);
@@ -614,6 +614,7 @@ function report(){const L=['أرشيف على قلب واحد'],sec=(t,l)=>{if(l
 let html='',sc='',flipTo,shown='';
 function render(){let h;const act=G().game&&ot()&&G().order?.includes(me().pid)&&G().order.includes(ot().pid)&&!ui.edit;
  if(act)try{capture()}catch(e){console.error(e)}
+ window.fitOf?.(act?+G().fit||0:Math.floor(Date.now()/864e5),!act);
  try{h=act?handoff()+bar()+host()+(G().end?ending()+levelCard(log,IDS,GN,1)+`${btn('fete','شوف الاحتفال تاني','line')}${leftT()}<div class="row">${btn('start',againT(),'go',G().game)}${btn('quit','لعبة تانية','line')}</div>`:({gx:gxView,quiz,know,cards,duel,story,deep,bus,tug,who,emo,rather,tf,prov,math,mind,draw})[gx()?'gx':G().game]()+rateBar()+`<div class="row">${ui.q?btn('quit','أكيد، اقفل اللعبة','go')+btn('noq','كمّل','line'):btn('askq','اخرج من اللعبة','line')}</div>`):(local?handoff():'')+home()}
  catch(e){console.error(e);h=home()}
  if(act)G().end?party():pop();else window.burstStop?.();
